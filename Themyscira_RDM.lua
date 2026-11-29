@@ -52,13 +52,13 @@ function get_sets()
     hands="Leth. Ganth. +3",
     legs="Malignance Tights",
     feet="Malignance Boots",
-    neck={ name="Dls. Torque +1", augments={'Path: A',}},
+    neck="Elite Royal Collar",
     waist="Null belt",
     left_ear="Etiolation Earring",
     right_ear="Alabaster Earring",
     left_ring="Murky Ring",
     right_ring="Shneddick Ring",
-    back="Solemnity Cape",
+    back="Null Shawl",
 }
 
 	-- Town set here
@@ -226,8 +226,6 @@ function get_sets()
 
 	-- FC set here
 	sets.fc.standard = {
-    main={ name="Emissary", augments={'Mag. Acc.+15','"Mag.Atk.Bns."+20','"Refresh"+1',}},
-    sub="Sors Shield",
     ammo="Impatiens",
     head="Atro. Chapeau +3",
     body="Viti. Tabard +2",
@@ -262,14 +260,12 @@ function get_sets()
 	
 	--Uses: Windower>res>spells AND Windower>res>skills
 	sets.ma['Divine Magic'] = {
-    main="Naegling",
-    sub="Ammurapi Shield",
     ammo="Hydrocera",
     head="Atro. Chapeau +3",
     body="Lethargy Sayon +3",
     hands="Leth. Ganth. +3",
     legs="Leth. Fuseau +3",
-    feet="Leth. Houseaux +2",
+    feet="Leth. Houseaux +3",
     neck={ name="Dls. Torque +1", augments={'Path: A',}},
     waist="Null belt",
     left_ear="Malignance Earring",
@@ -279,8 +275,6 @@ function get_sets()
     back="Aurist's Cape +1",
 }
 	sets.ma['Healing Magic'] = {
-    main="Naegling",
-    sub="Sors Shield",
     ammo="Ombre Tathlum +1",
     head={ name="Kaykaus Mitra +1", augments={'MP+80','Spell interruption rate down +12%','"Cure" spellcasting time -7%',}},
     body="Viti. Tabard +2",
@@ -296,14 +290,12 @@ function get_sets()
     back="Solemnity Cape",
 }
 	sets.ma['Enhancing Magic'] = {
-    main={ name="Emissary", augments={'Mag. Acc.+15','"Mag.Atk.Bns."+20','"Refresh"+1',}},
-    sub="Ammurapi Shield",
     ammo="Homiliary",
     head="Telchine cap",
     body="Viti. Tabard +2",
     hands="Atrophy Gloves +3",
     legs="Leth. Fuseau +3",
-    feet="Leth. Houseaux +2",
+    feet="Leth. Houseaux +3",
     neck={ name="Dls. Torque +1", augments={'Path: A',}},
     waist="Embla Sash",
     left_ear="Mimir Earring",
@@ -313,8 +305,6 @@ function get_sets()
     back={ name="Sucellos's Cape", augments={'MND+20','Mag. Acc+20 /Mag. Dmg.+20','Mag. Acc.+10','"Fast Cast"+10',}},
 }
 	sets.ma['Enfeebling Magic'] = {
-	main="Bunzi's Rod",
-    sub="Ammurapi Shield",
     ammo="Regal gem",
     head="Viti. Chapeau +3",
     body="Lethargy Sayon +3",
@@ -322,23 +312,21 @@ function get_sets()
     legs="Chironic Hose",
     feet="Vitiation Boots +4",
     neck={ name="Dls. Torque +1", augments={'Path: A',}},
-    waist="Null belt",
+    waist="Obstin. Sash",
     left_ear="Malignance Earring",
     right_ear="Snotra Earring",
     left_ring="Metamor. Ring +1",
-    right_ring="Stikini Ring",
+    right_ring="Kishar Ring",
     back={ name="Sucellos's Cape", augments={'MND+20','Mag. Acc+20 /Mag. Dmg.+20','Mag. Acc.+10','"Fast Cast"+10',}},
 }
 	sets.ma['Elemental Magic'] = {
-    main="Bunzi's Rod",
-    sub="Ammurapi Shield",
     ammo="Ghastly Tathlum +1",
     head="Atro. Chapeau +3",
     body="Bunzi's Robe",
-    hands="Piety Mitts +4",
+    hands="Bunzi's Gloves",
     legs="Leth. Fuseau +3",
-    feet="Bunzi's Sabots",
-    neck="Sibyl Scarf",
+    feet="Vitiation Boots +4",
+    neck="Mizu. Kubikazari",
     waist="Eschan Stone",
     left_ear="Malignance Earring",
     right_ear="Hecate's Earring",
@@ -347,14 +335,12 @@ function get_sets()
     back="Aurist's Cape +1",
 }
 	sets.ma['Dark Magic'] = {
-    main="Naegling",
-    sub="Ammurapi Shield",
     ammo="Ombre Tathlum +1",
     head="Atro. Chapeau +3",
     body="Lethargy Sayon +3",
     hands="Leth. Ganth. +3",
     legs="Leth. Fuseau +3",
-    feet="Leth. Houseaux +2",
+    feet="Leth. Houseaux +3",
     neck="Erra Pendant",
     waist="Null belt",
     left_ear="Malignance Earring",
@@ -377,7 +363,7 @@ function get_sets()
     body="Atrophy Tabard +3",
     hands="Atrophy Gloves +3",
     legs="Leth. Fuseau +3",
-    feet="Leth. Houseaux +2",
+    feet="Leth. Houseaux +3",
     neck={ name="Dls. Torque +1", augments={'Path: A',}},
     waist="Embla Sash",
     left_ear="Mimir Earring",

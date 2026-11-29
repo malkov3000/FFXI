@@ -71,13 +71,13 @@ function get_sets()
 	main="Tizona",
     sub="Thibron",
 	}	
-	WSLIST.Tizona = {"Expiacion","Chant du Cygne","Requiescat","Flat Blade"}
+	WSLIST.Tizona = {"Expiacion","Requiescat","Chant du Cygne","Sanguine Blade"}
 
 	sets.wep.Naegling = {    
 	main="Naegling",
     sub="Thibron",
 	}	
-	WSLIST.Naegling = {"Savage Blade","Chant du Cygne","Sanguine Blade","Flat Blade"}
+	WSLIST.Naegling = {"Savage Blade","Red Lotus Blade","Chant du Cygne","Flat Blade"}
 	
 	sets.wep.Maxentius = {    
 	main="Maxentius",
@@ -87,7 +87,7 @@ function get_sets()
 	
 	sets.wep.Bunzi = {    
 	main="Bunzi's Rod",
-    sub="Iris",
+    sub="Maxentius",
 	}
 	WSLIST.Bunzi = {"Judgment","Realmrazer","Starlight","Brainshaker"}
 	
@@ -101,7 +101,7 @@ function get_sets()
 	--> Use "/console gs c cycletp" to cycle modes!
 	--
 
-	TP_Set_Names = {"TP","DW0","DT","LEARN"}
+	TP_Set_Names = {"TP","DW0","DT"}
 	
 	sets.tp.TP = {
     ammo="Coiste Bodhar",
@@ -112,12 +112,11 @@ function get_sets()
     feet="Malignance Boots",
     neck={ name="Mirage Stole +2", augments={'Path: A',}},
     waist="Kentarch Belt +1",
-    left_ear="Crep. Earring",
-    --right_ear="Dedition Earring",
-    right_ear="Cessance earring",
+    left_ear="Alabaster Earring",
+    right_ear="Dedition Earring",
     left_ring="Murky Ring",
-    right_ring="Epona's ring",
-    back={ name="Rosmerta's Cape", augments={'DEX+20','Accuracy+20 Attack+20','DEX+10','"Dual Wield"+10','Phys. dmg. taken-10%',}},
+    right_ring="Epona's Ring",
+    back={ name="Rosmerta's Cape", augments={'DEX+20','Accuracy+20 Attack+20','DEX+10','"Dual Wield"+10','Damage taken-5%',}},
 }
 
 	sets.tp.DW0 = {
@@ -129,30 +128,14 @@ function get_sets()
     feet="Malignance Boots",
     neck={ name="Mirage Stole +2", augments={'Path: A',}},
     waist="Kentarch Belt +1",
-    left_ear="Crep. Earring",
-    right_ear="Cessance earring",
+    left_ear="Alabaster Earring",
+    right_ear="Dedition Earring",
     left_ring="Murky Ring",
-    right_ring="Ilabrat Ring",
-    back="Null shawl",
+    right_ring="Epona's Ring",
+    back="Null Shawl",
 }
 
 	sets.tp.DT = sets.idle.dt
-
-	sets.tp.LEARN = {
-    ammo="Mavi Tathlum",
-    head="Luhlaza Keffiyeh +4",
-    body="Assim. Jubbah +4",
-    hands="Assim. Bazu. +1",
-    legs="Hashishin Tayt +3",
-    feet="Luhlaza Charuqs +4",
-    neck="Mirage Stole +2",
-    waist="Null Belt",
-    left_ear="Njordr Earring",
-    right_ear="Hashishin Earring +1",
-    left_ring="murky ring",
-    right_ring="Stikini Ring",
-    back={ name="Rosmerta's Cape", augments={'DEX+20','Accuracy+20 Attack+20','DEX+10','"Dual Wield"+10','Phys. dmg. taken-10%',}},
-}
 
 
 ----------------------- WS SETS ------------------------
@@ -161,15 +144,15 @@ function get_sets()
 
 	-- WS set here
 	sets.ws.standard = {
-    ammo="Coiste Bodhar",
+    ammo="Oshasha's treatise",
     head="Hashishin Kavuk +3",
     body="Assim. Jubbah +4",
-    hands="Jhakri Cuffs +2",
+    hands="Nyame Gauntlets",
     legs="Luhlaza Shalwar +4",
     feet="Nyame sollerets",
     neck="Mirage Stole +2",
     waist="Sailfi Belt +1",
-    left_ear="Ishvara Earring",
+    left_ear="Alabaster Earring",
     right_ear="Moonshade Earring",
     left_ring="Epaminondas's Ring",
     right_ring="Cornelia's ring",
@@ -177,11 +160,11 @@ function get_sets()
 }   
 
 	sets.ws.mab = {
-    ammo="Ghastly Tathlum +1",
+    ammo="Oshasha's treatise",
     head="Hashishin Kavuk +3",
-    body="Assim. Jubbah +4",
+    body="Nyame mail",
     hands="Nyame Gauntlets",
-    legs="Nyame flanchard",
+    legs="Luhlaza Shalwar +4",
     feet="Nyame sollerets",
     neck="Sibyl Scarf",
     waist="Eschan Stone",
@@ -194,16 +177,16 @@ function get_sets()
 	
 	sets.ws['Chant du Cygne'] = {
     ammo="Coiste Bodhar",
-    head="Blistering sallet +1",
-    body="Abnoba Kaftan",
-    hands="Gleti's gauntlets",
+    head={ name="Adhemar Bonnet +1", augments={'DEX+12','AGI+12','Accuracy+20',}},
+    body="Gleti's Cuirass",
+    hands={ name="Adhemar Wrist. +1", augments={'DEX+12','AGI+12','Accuracy+20',}},
     legs="Gleti's Breeches",
     feet="Thereoid Greaves",
     neck={ name="Mirage Stole +2", augments={'Path: A',}},
     waist="Light Belt",
     left_ear="Odr Earring",
-    right_ear="Mache Earring +1",
-    left_ring="Ilabrat Ring",
+    right_ear={ name="Hashi. Earring +1", augments={'System: 1 ID: 1676 Val: 0','Accuracy+11','Mag. Acc.+11','"Dbl.Atk."+3',}},
+    left_ring="Murky Ring",
     right_ring="Epona's Ring",
     back={ name="Rosmerta's Cape", augments={'DEX+20','Accuracy+20 Attack+20','Crit.hit rate+10',}},
 }
@@ -212,7 +195,21 @@ function get_sets()
 
 	sets.ws['Seraph Blade'] = sets.ws.mab
 	
-	sets.ws['Requiescat'] = sets.ws.standard --needs neck/belt upgrade
+	sets.ws['Requiescat'] = {
+    ammo="Coiste Bodhar",
+    head="Hashishin Kavuk +3",
+    body="Gleti's Cuirass",
+    hands="Nyame Gauntlets",
+    legs="Nyame Flanchard",
+    feet="Nyame Sollerets",
+    neck={ name="Mirage Stole +2", augments={'Path: A',}},
+    waist="Sailfi Belt +1",
+    left_ear="Alabaster Earring",
+    right_ear="Moonshade Earring",
+    left_ring="Rufescent Ring",
+    right_ring="Metamor. Ring +1",
+    back="Null Shawl",
+}
 
 
 ------------------- JOB ABILITY SETS -------------------
@@ -223,17 +220,15 @@ function get_sets()
 	feet="Luhlaza Charuqs +4",
 }
 
-	sets.ja['Provoke'] = {    
+	sets.ja.TH = {    
 	ammo="Per. Lucky Egg",
     head="Wh. Rarab Cap +1",
-    right_ring="Hoxne Ring",
+    legs="Volte Hose",
 }
+
+	sets.ja['Provoke'] = sets.ja.TH
 	
-	sets.ja['Jump'] = {    
-	ammo="Per. Lucky Egg",
-    head="Wh. Rarab Cap +1",
-    right_ring="Hoxne Ring",
-}
+	sets.ja['Jump'] = sets.ja.TH
 	
 	
 --------------------- FASTCAST SETS --------------------
@@ -243,7 +238,7 @@ function get_sets()
 	sets.fc.standard = {
     ammo="Impatiens",
     head={ name="Carmine Mask +1", augments={'Accuracy+20','Mag. Acc.+12','"Fast Cast"+4',}},
-    body="Hashishin Mintan +3",
+    body="Dread jupon",
     hands={ name="Taeon Gloves", augments={'"Fast Cast"+5',}},
     legs="Aya. Cosciales +2",
     feet={ name="Carmine Greaves +1", augments={'HP+80','MP+80','Phys. dmg. taken -4',}},
@@ -256,7 +251,11 @@ function get_sets()
     back="Fi Follet Cape +1",
 }
 	
-	sets.fc['Blue Magic'] = sets.fc.standard
+	sets.fc['Blue Magic'] = set_combine(sets.fc.standard, 
+{
+    body="Hashishin Mintan +3",
+}
+) 
 
 
 --------------------- MAGIC SETS -----------------------
@@ -266,7 +265,7 @@ function get_sets()
 	sets.ma['White Wind'] = {
     ammo="Staunch Tathlum +1",
     head="Nyame Helm",
-    body="Nyame Mail",
+    body="Vrikodara Jupon",
     hands="Hashi. Bazu. +3",
     legs="Nyame Flanchard",
     feet={ name="Carmine Greaves +1", augments={'HP+80','MP+80','Phys. dmg. taken -4',}},
@@ -303,17 +302,17 @@ function get_sets()
 	--Cure Potency / Spell Int Rate / HP
 	sets.blu.cure = {
     ammo="Staunch Tathlum +1",
-    head="Hashishin Kavuk +3",
-    body="Hashishin Mintan +3",
+    head="Nyame Helm",
+    body="Vrikodara Jupon",
     hands="Hashi. Bazu. +3",
-    legs="Hashishin Tayt +3",
-    feet="Hashishin basmak +3",
+    legs={ name="Carmine Cuisses +1", augments={'HP+80','STR+12','INT+12',}},
+    feet="Nyame Sollerets",
     neck="Elite Royal Collar",
     waist="Plat. Mog. Belt",
     left_ear="Alabaster Earring",
     right_ear="Etiolation Earring",
     left_ring="Lebeche Ring",
-    right_ring="Menelaus's ring",
+    right_ring="Menelaus's Ring",
     back="Solemnity Cape",
 }	
 	
@@ -364,7 +363,7 @@ function get_sets()
     left_ear="Alabaster Earring",
     right_ear="Hashishin Earring +1",
     left_ring="Murky Ring",
-    right_ring="Stikini Ring",
+    right_ring="Kishar Ring",
     back="Null shawl",
 }
 
@@ -385,18 +384,18 @@ function get_sets()
     back={ name="Rosmerta's Cape", augments={'INT+20','Mag. Acc+20 /Mag. Dmg.+20','INT+10','"Mag.Atk.Bns."+10','Spell interruption rate down-10%',}},
 }
 	
-	--inturruption rate for buffs no skill
+	--inturruption rate for buffs 
 	sets.blu.rupt = {
     ammo="Staunch Tathlum +1",
-    head="Hashishin Kavuk +3",
-    body="Hashishin Mintan +3",
+    head="Luhlaza Keffiyeh +4",
+    body="Assim. Jubbah +4",
     hands="Hashi. Bazu. +3",
     legs={ name="Carmine Cuisses +1", augments={'HP+80','STR+12','INT+12',}},
-    feet="Hashi. Basmak +3",
+    feet="Luhlaza Ch. +4",
     neck={ name="Mirage Stole +2", augments={'Path: A',}},
     waist="Sanctuary Obi",
     left_ear="Njordr Earring",
-    right_ear="Hashishin Earring +1",
+    right_ear={ name="Hashi. Earring +1", augments={'System: 1 ID: 1676 Val: 0','Accuracy+11','Mag. Acc.+11','"Dbl.Atk."+3',}},
     left_ring="Murky Ring",
     right_ring="Stikini Ring",
     back={ name="Rosmerta's Cape", augments={'INT+20','Mag. Acc+20 /Mag. Dmg.+20','INT+10','"Mag.Atk.Bns."+10','Spell interruption rate down-10%',}},
@@ -472,11 +471,11 @@ blu_phy = S {'Asuran Claws', 'Bilgestorm', 'Bludgeon', 'Body Slam', 'Feather Sto
 'Benthic Typhoon', 'Helldive', 'Hydro Shot', 'Jet Stream', 'Pinecone Bomb', 'Wild Oats', 'Sweeping Gouge', 'Sudden Lunge'}
 
 blu_mab = S {'Acrid Stream', 'Anvil Lightning', 'Crashing Thunder', 'Charged Whisker', 'Droning Whirlwind', 'Firespit', 'Foul Waters', 'Gates of Hades', 'Leafstorm', 'Molting Plumage', 
-'Nectarous Deluge', 'Polar Roar', 'Regurgitation', 'Rending Deluge', 'Scouring Spate', 'Searing Tempest', 'Silent Storm', 'Spectral Floe', 'Subduction', 'Tem. Upheaval', 'Thermal Pulse', 
+'Nectarous Deluge', 'Polar Roar', 'Regurgitation', 'Rending Deluge', 'Scouring Spate', 'Searing Tempest', 'Spectral Floe', 'Subduction', 'Tem. Upheaval', 'Thermal Pulse', 
 'Thunderbolt', 'Uproot', 'Water Bomb', 'Atra. Libations', 'Blood Saber', 'Dark Orb', 'Death Ray', 'Eyes On Me', 'Blazing Bound', 'Evryone. Grudge', 'Palling Salvo', 'Tenebral Crush', 
 'Blinding Fulgor', 'Diffusion Ray', 'Ice Break', 'Magic Hammer', 'Rail Cannon', 'Retinal Glare', 'Sandspin', 'Vapor Spray'}
 				   
-blu_macc = S {'Blastbomb', 'Dream Flower', 'Sheep Song','Feather Tickle','Light of Penance', 'MP Drainkiss', 'Entomb'}
+blu_macc = S {'Blastbomb', 'Dream Flower', 'Sheep Song','Feather Tickle','Light of Penance', 'MP Drainkiss', 'Entomb','Silent Storm', 'Reaving Wind'}
 
 blu_skill = S {'Diamondhide', 'Metallic Body', 'Magic Barrier', 'Occultation', 'Atra. Libations', 'Digest', 'Blood Saber', 'Osmosis', 'Retinal Glare'}
 

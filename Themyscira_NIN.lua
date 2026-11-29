@@ -48,12 +48,12 @@ function get_sets()
 	-- DT set here
 	sets.idle.dt = {
     head="Malignance Chapeau",
-    body="Mpaca's Doublet",
+    body="Malignance Tabard",
     hands="Malignance Gloves",
-    legs="Mpaca's Hose",
+    legs="Malignance Tights",
     feet="Malignance Boots",
-    neck={ name="Ninja Nodowa +1", augments={'Path: A',}},
-    waist="Sailfi Belt +1",
+    neck="Elite Royal Collar",
+    waist="Null Belt",
     left_ear="Alabaster Earring",
     right_ear={ name="Hattori Earring +1", augments={'System: 1 ID: 1676 Val: 0','Accuracy+14','Mag. Acc.+14','"Store TP"+5',}},
     left_ring="Murky Ring",
@@ -80,14 +80,15 @@ function get_sets()
 	--
 	-- New modes can be added here!
 	-- Make sure to also create a WEP set for it below!
-	WEP_Set_Names = {"NAEGLING"}
+	WEP_Set_Names = {"Shorinken"}
 	
 	-- TP sets go below!
 	
 	--TP BONUS
-	sets.wep.NAEGLING = {    
+	sets.wep.Shorinken = {    
 	main="Heishi Shorinken",
     sub="Kunimitsu",
+	ammo="Seki Shuriken",
 	}	
 
 	--SKILL+
@@ -121,7 +122,7 @@ function get_sets()
     head="Malignance Chapeau",
     body="Mpaca's Doublet",
     hands="Malignance Gloves",
-    legs="Mpaca's Hose",
+    legs="Malignance Tights",
     feet="Malignance Boots",
     neck={ name="Ninja Nodowa +1", augments={'Path: A',}},
     waist="Sailfi Belt +1",
@@ -132,21 +133,7 @@ function get_sets()
     back="Null Shawl",
 }
 
-	sets.tp.SB = {
-    ammo="Coiste Bodhar",
-    head={ name="Adhemar Bonnet +1", augments={'DEX+12','AGI+12','Accuracy+20',}},
-    body="Brigandine",
-    hands="Kog. Tekko +1",
-    legs="Nyame Flanchard",
-    feet="Mummu Gamash. +2",
-    neck={ name="Ninja Nodowa +1", augments={'Path: A',}},
-    waist="Sailfi Belt +1",
-    left_ear="Alabaster Earring",
-    right_ear={ name="Hattori Earring +1", augments={'System: 1 ID: 1676 Val: 0','Accuracy+14','Mag. Acc.+14','"Store TP"+5',}},
-    left_ring="Rajas Ring",
-    right_ring="Chirich Ring",
-    back="Null Shawl",
-}
+
 	--Multi-Hit, Store TP, Attack Speed
 --	sets.tp.TP = {}
 
@@ -166,19 +153,32 @@ function get_sets()
     hands="Nyame Gauntlets",
     legs="Nyame Flanchard",
     feet="Nyame Sollerets",
-    neck="Rep. Plat. Medal",
+    neck={ name="Ninja Nodowa +1", augments={'Path: A',}},
     waist="Sailfi Belt +1",
     left_ear="Moonshade Earring",
-    right_ear="Ishvara Earring",
-    left_ring="Cornelia's Ring",
-    right_ring="Epaminondas's Ring",
+    right_ear={ name="Hattori Earring +1", augments={'System: 1 ID: 1676 Val: 0','Accuracy+14','Mag. Acc.+14','"Store TP"+5',}},
+    left_ring="Epaminondas's Ring",
+    right_ring="Cornelia's Ring",
     back="Alabaster Mantle",
 }  
 
 	-- WS specific sets! Replace the x with the WS name!
 	-- Like this--->> sets.ws['Savage Blade'] = {}
 	
-	sets.ws['x'] = {}  
+	sets.ws['Blade: Shun'] = {
+	head="Mpaca's Cap",
+    body="Nyame Mail",
+    hands="Nyame Gauntlets",
+    legs="Nyame Flanchard",
+    feet="Nyame Sollerets",
+    neck="Light Gorget",
+    waist="Light Belt",
+    left_ear="Moonshade Earring",
+    right_ear={ name="Hattori Earring +1", augments={'System: 1 ID: 1676 Val: 0','Accuracy+14','Mag. Acc.+14','"Store TP"+5',}},
+    left_ring="Ilabrat Ring",
+    right_ring="Epona's Ring",
+    back="Null Shawl",
+	}  
 
 
 
@@ -226,18 +226,18 @@ function get_sets()
 
 	-- FC set here
 	sets.fc.standard = {
-	head="Malignance Chapeau",
+    head="Malignance Chapeau",
     body="Mpaca's Doublet",
     hands={ name="Taeon Gloves", augments={'"Fast Cast"+5',}},
-    legs="Mpaca's Hose",
-    feet="Malignance Boots",
+    legs={ name="Rawhide Trousers", augments={'MP+50','"Fast Cast"+5','"Refresh"+1',}},
+    feet={ name="Herculean Boots", augments={'"Fast Cast"+5','"Mag.Atk.Bns."+15',}},
     neck="Voltsurge Torque",
     waist="Sailfi Belt +1",
     left_ear="Loquac. Earring",
     right_ear={ name="Hattori Earring +1", augments={'System: 1 ID: 1676 Val: 0','Accuracy+14','Mag. Acc.+14','"Store TP"+5',}},
-    left_ring="Lebeche Ring",
-    right_ring="Naji's Loop",
-    back="Null Shawl",
+    left_ring="Naji's Loop",
+    right_ring="Kishar Ring",
+    back={ name="Andartia's Mantle", augments={'"Fast Cast"+10',}},
 	}  
 	
 	--Uses: Windower>res>spells AND Windower>res>skills

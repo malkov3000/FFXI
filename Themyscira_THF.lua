@@ -123,7 +123,7 @@ function get_sets()
     left_ear="Alabaster earring",
     right_ear="Skulker's Earring +1",
     left_ring="murky ring",
-    right_ring="Hoxne Ring",
+    right_ring="Epona's Ring",
     back={ name="Toutatis's Cape", augments={'DEX+20','Accuracy+20 Attack+20','Crit.hit rate+10','Phys. dmg. taken-10%',}},
 }	
 

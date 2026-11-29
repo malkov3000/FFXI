@@ -36,22 +36,36 @@ function get_sets()
 	sets.idle = {} --Leave Empty!
 
 	sets.idle.dt = {
+    ammo="Staunch Tathlum +1",
+    head="Sakpata's Helm",
+    body="Sakpata's Plate",
+    hands="Sakpata's Gauntlets",
+    legs="Sakpata's Cuisses",
+    feet="Sakpata's Leggings",
+    neck="Elite Royal Collar",
+    waist="Null Belt",
+    left_ear="Alabaster Earring",
+    right_ear="Ethereal Earring",
+    left_ring="Murky Ring",
+    right_ring="Shneddick Ring",
+    back="Null Shawl",
+}
+
+	sets.idle.town = {
     ammo="Coiste Bodhar",
     head="Boii Mask +3",
     body="Boii Lorica +3",
     hands="Sakpata's Gauntlets",
-    legs="Pumm. Cuisses +2",
-    feet="Pumm. Calligae +3",
+    legs="Pumm. Cuisses +4",
+    feet="Pumm. Calligae +4",
     neck={ name="War. Beads +1", augments={'Path: A',}},
     waist="Sailfi Belt +1",
     left_ear="Schere Earring",
     right_ear={ name="Boii Earring +1", augments={'System: 1 ID: 1676 Val: 0','Accuracy+12','Mag. Acc.+12','Crit.hit rate+4',}},
+    right_ring="Shneddick Ring",
     left_ring="Niqmaddu Ring",
     back={ name="Cichol's Mantle", augments={'Accuracy+20 Attack+20','"Dbl.Atk."+10','Phys. dmg. taken-10%',}},
-    right_ring="Shneddick Ring",
-}
-
-	sets.idle.town = sets.idle.dt 
+}	 
 
 
 ----------------------- WEAPON SETS --------------------
@@ -83,7 +97,7 @@ function get_sets()
     main="Naegling",
     sub="Blurred shield +1",
 	}	
-	WSLIST.Naegling = {"Savage Blade","Requiescat","Circle Blade","Flat Blade"}
+	WSLIST.Naegling = {"Savage Blade","Sanguine Blade","Requiescat","Flat Blade"}
 	
 	sets.wep.Loxotic = {    
     main="Loxotic mace +1",
@@ -114,8 +128,8 @@ function get_sets()
     head="Boii Mask +3",
     body="Boii Lorica +3",
     hands="Sakpata's Gauntlets",
-    legs="Pumm. Cuisses +2",
-    feet="Pumm. Calligae +3",
+    legs="Pumm. Cuisses +4",
+    feet="Pumm. Calligae +4",
     neck={ name="War. Beads +1", augments={'Path: A',}},
     waist="Sailfi Belt +1",
     left_ear="Schere Earring",
@@ -160,7 +174,7 @@ function get_sets()
 	}
 	
 	sets.ja['Warcry'] = {
-    head="Agoge Mask +3",
+    head="Agoge Mask +4",
 	}
 	
 	sets.ja['Tomahawk'] = {
@@ -170,6 +184,10 @@ function get_sets()
 	
 	sets.ja['Mighty Strikes'] = {
     hands="Agoge Mufflers +1",
+	}
+	
+	sets.ja['Restraint'] = {
+    hands="Boii Mufflers +3",
 	}
 
 

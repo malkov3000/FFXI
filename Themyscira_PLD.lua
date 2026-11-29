@@ -163,7 +163,7 @@ function get_sets()
 	sets.hate = {} 
 	
 	sets.hate.high = {
-    ammo="Staunch Tathlum +1",
+    ammo="Sapience orb",
     head={ name="Souv. Schaller +1", augments={'HP+105','Enmity+9','Potency of "Cure" effect received +15%',}},
     body={ name="Souv. Cuirass +1", augments={'HP+105','Enmity+9','Potency of "Cure" effect received +15%',}},
     hands={ name="Souv. Handsch. +1", augments={'HP+105','Enmity+9','Potency of "Cure" effect received +15%',}},
@@ -228,7 +228,7 @@ function get_sets()
 	sets.fc = {} 
 
 	sets.fc.standard = {
-    ammo="Impatiens",
+    ammo="Sapience orb",
     head={ name="Carmine Mask +1", augments={'Accuracy+20','Mag. Acc.+12','"Fast Cast"+4',}},
     body="Rev. Surcoat +3",
     hands="Rev. Gauntlets +3",
@@ -239,7 +239,7 @@ function get_sets()
     left_ear="Alabaster Earring",
     right_ear="Loquac. Earring",
     right_ring="Kishar Ring",
-    left_ring="Lebeche ring",
+    left_ring="Naji's loop",
     back={ name="Rudianos's Mantle", augments={'"Fast Cast"+10',}},
 }
 	
@@ -258,16 +258,16 @@ function get_sets()
 	sets.ma['Divine Magic'] = {
     ammo="Staunch Tathlum +1",
     head={ name="Souv. Schaller +1", augments={'HP+105','Enmity+9','Potency of "Cure" effect received +15%',}},
-    body={ name="Souv. Cuirass +1", augments={'HP+105','Enmity+9','Potency of "Cure" effect received +15%',}},
+    body="Chev. Cuirass +3",
     hands="Cab. Gauntlets +2",
     legs={ name="Carmine Cuisses +1", augments={'HP+80','STR+12','INT+12',}},
-    feet={ name="Odyssean Greaves", augments={'Mag. Acc.+8','Phys. dmg. taken -4%','DEX+10','"Mag.Atk.Bns."+11',}},
+    feet="Chev. Sabatons +3",
     neck="Moonbeam Necklace",
-    waist={ name="Plat. Mog. Belt", priority = 1000},
+    waist="Plat. Mog. Belt",
     left_ear="Knightly Earring",
-    right_ear={ name="Chev. Earring +1", augments={'System: 1 ID: 1676 Val: 0','Accuracy+14','Mag. Acc.+14','Damage taken-5%',}},
-    right_ring="Murky Ring",
+    right_ear={ name="Chev. Earring +1", augments={'System: 1 ID: 1676 Val: 0','Accuracy+15','Mag. Acc.+15','Damage taken-5%',}},
     left_ring="Apeile Ring +1",
+    right_ring="Murky Ring",
     back={ name="Rudianos's Mantle", augments={'HP+60','Eva.+20 /Mag. Eva.+20','"Cure" potency +10%','Spell interruption rate down-10%',}},
 }
 
@@ -290,7 +290,7 @@ function get_sets()
 	sets.ma['Enhancing Magic'] = {
     ammo="Staunch Tathlum +1",
     head={ name="Souv. Schaller +1", augments={'HP+105','Enmity+9','Potency of "Cure" effect received +15%',}},
-    body="Chev. Cuirass +2",
+    body="Chev. Cuirass +3",
     hands="Chev. Gauntlets +3",
     legs={ name="Carmine Cuisses +1", augments={'HP+80','STR+12','INT+12',}},
     feet={ name="Odyssean Greaves", augments={'Mag. Acc.+8','Phys. dmg. taken -4%','DEX+10','"Mag.Atk.Bns."+11',}},
@@ -306,14 +306,14 @@ function get_sets()
 	sets.ma['Blue Magic'] = {
     ammo="Staunch Tathlum +1",
     head={ name="Souv. Schaller +1", augments={'HP+105','Enmity+9','Potency of "Cure" effect received +15%',}},
-    body="Chev. Cuirass +2",
+    body="Chev. Cuirass +3",
     hands="Chev. Gauntlets +3",
     legs={ name="Carmine Cuisses +1", augments={'HP+80','STR+12','INT+12',}},
     feet={ name="Odyssean Greaves", augments={'Mag. Acc.+8','Phys. dmg. taken -4%','DEX+10','"Mag.Atk.Bns."+11',}},
     neck="Moonbeam Necklace",
     waist={ name="Plat. Mog. Belt", priority = 1000},
     left_ear="Alabaster Earring",
-    right_ear={ name="Chev. Earring +1", augments={'System: 1 ID: 1676 Val: 0','Accuracy+14','Mag. Acc.+14','Damage taken-5%',}},
+    right_ear={ name="Chev. Earring +1", augments={'System: 1 ID: 1676 Val: 0','Accuracy+15','Mag. Acc.+15','Damage taken-5%',}},
     right_ring="Murky Ring",
     left_ring="Gelatinous Ring +1",
     back={ name="Rudianos's Mantle", augments={'HP+60','Eva.+20 /Mag. Eva.+20','"Cure" potency +10%','Spell interruption rate down-10%',}},
@@ -324,7 +324,7 @@ function get_sets()
     sub="Priwen",
     ammo="Staunch Tathlum +1",
     head={ name="Souv. Schaller +1", augments={'HP+105','Enmity+9','Potency of "Cure" effect received +15%',}},
-    body="Chev. Cuirass +2",
+    body="Chev. Cuirass +3",
     hands={ name="Souv. Handsch. +1", augments={'HP+105','Enmity+9','Potency of "Cure" effect received +15%',}},
     legs="Sakpata's Cuisses",
     feet={ name="Odyssean Greaves", augments={'Mag. Acc.+8','Phys. dmg. taken -4%','DEX+10','"Mag.Atk.Bns."+11',}},

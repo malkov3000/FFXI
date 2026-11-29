@@ -43,25 +43,25 @@ function get_sets()
 
 	-- DT set here
 	sets.idle.dt = {
-    main="Dolichenus",
-    sub="Ikenga's Axe",
-    ammo="Coiste Bodhar",
+    main="Agwu's Axe",
+    sub="Adapa Shield",
+    ammo="Hesperiidae",
     head="Gleti's Mask",
     body="Gleti's Cuirass",
     hands="Gleti's Gauntlets",
     legs="Gleti's Breeches",
     feet="Gleti's Boots",
-    neck="Null Loop",
-    waist="Gerdr Belt",
+    neck="Bst. Collar +1",
+    waist="Null Belt",
     left_ear="Alabaster Earring",
     right_ear={ name="Nukumi Earring", augments={'System: 1 ID: 1676 Val: 0','Accuracy+7','Mag. Acc.+7',}},
     left_ring="Murky Ring",
-    right_ring="Epona's Ring",
-    back="Null Shawl",
+    right_ring="Tali'ah Ring",
+    back={ name="Artio's Mantle", augments={'Pet: M.Acc.+20 Pet: M.Dmg.+20',}},
 } 
 
 	-- Town set here
-	sets.idle.town = {}  
+	sets.idle.town = sets.idle.dt 
 
 
 
@@ -118,21 +118,28 @@ function get_sets()
 	-- New modes can be added here!
 	-- Make sure to also create a TP set for it below!
 	-- You can remove sets from this list too!
-	TP_Set_Names = {"DT","ACC","TP"}
+	TP_Set_Names = {"DT",}
 	
 	-- TP sets go below! Here are samples!
 	
 	--Damage Taken Reduction
-	sets.tp.DT = {}	
+	sets.tp.DT = {    main="Agwu's Axe",
+    sub="Adapa Shield",
+    ammo="Hesperiidae",
+    head="Gleti's Mask",
+    body="Gleti's Cuirass",
+    hands="Gleti's Gauntlets",
+    legs="Gleti's Breeches",
+    feet="Gleti's Boots",
+    neck="Bst. Collar +1",
+    waist="Null Belt",
+    left_ear="Alabaster Earring",
+    right_ear={ name="Nukumi Earring", augments={'System: 1 ID: 1676 Val: 0','Accuracy+7','Mag. Acc.+7',}},
+    left_ring="Murky Ring",
+    right_ring="Tali'ah Ring",
+    back={ name="Artio's Mantle", augments={'Pet: M.Acc.+20 Pet: M.Dmg.+20',}},}	
 
-	--Accuracy
-	sets.tp.ACC = {}
 
-	--Multi-Hit, Store TP, Attack Speed
-	sets.tp.TP = {}
-
-	--Treasure Hunter
---	sets.tp.TH = {}		
 
 
 	

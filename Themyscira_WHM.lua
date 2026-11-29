@@ -39,15 +39,15 @@ function get_sets()
     main="Daybreak",
     sub="Archduke's Shield",
     ammo="Homiliary",
-    head="Ebers Cap +2",
+    head="Ebers Cap +3",
     body="Ebers Bliaut +3",
-    hands="Ebers Mitts +2",
+    hands="Ebers Mitts +3",
     legs="Ebers Pant. +3",
-    feet="Ebers Duckbills +2",
+    feet="Ebers Duckbills +3",
     neck="Elite Royal Collar",
     waist="Null Belt",
-    left_ear="Etiolation Earring",
-    right_ear="Alabaster Earring",
+    right_ear="Etiolation Earring",
+    left_ear="Alabaster Earring",
     left_ring="Murky Ring",
     right_ring="Shneddick Ring",
     back="Null Shawl",
@@ -66,7 +66,7 @@ function get_sets()
 	--> Use "/console gs c cyclewep" to cycle modes!
 	--
 
-	--WEP_Set_Names = {"TPBONUS","SKILL","ACC"}
+	WEP_Set_Names = {"TPBONUS","SKILL","ACC"}
 	
 	--sets.wep.TPBONUS = {}	
 
@@ -86,13 +86,41 @@ function get_sets()
 
 	TP_Set_Names = {"DT"}
 	
-	sets.tp.DT = sets.idle.dt	
+	sets.tp.DT = {
+    ammo="Staunch Tathlum +1",
+    head="Ebers Cap +3",
+    body="Ebers Bliaut +3",
+    hands="Ebers Mitts +3",
+    legs="Ebers Pant. +3",
+    feet="Ebers Duckbills +3",
+    neck="Null Loop",
+    waist="Null Belt",
+    left_ear="Alabaster Earring",
+    right_ear={ name="Ebers Earring +1", augments={'System: 1 ID: 1676 Val: 0','Accuracy+14','Mag. Acc.+14','Damage taken-5%',}},
+    left_ring="Murky Ring",
+    right_ring="Chirich Ring",
+    back="Null Shawl",
+}	
 
 ----------------------- WS SETS ------------------------
 	
 	sets.ws = {} 
 
-	sets.ws.standard = {}  
+	sets.ws.standard = {
+	ammo="Oshasha's Treatise",
+    head="Nyame Helm",
+    body="Nyame Mail",
+    hands="Nyame Gauntlets",
+    legs="Nyame Flanchard",
+    feet="Nyame Sollerets",
+    neck="Rep. Plat. Medal",
+    waist="Null Belt",
+    left_ear="Alabaster Earring",
+    right_ear="Moonshade Earring",
+    left_ring="Epaminondas's Ring",
+    right_ring="Cornelia's Ring",
+    back="Alabaster Mantle",
+	}  
 
 	--sets.ws['x'] = {}  
 
@@ -101,7 +129,7 @@ function get_sets()
 
 	sets.ja = {} 
 
-	sets.ja['Divine Caress'] = {hands="Ebers Mitts +2",}
+	sets.ja['Divine Caress'] = {hands="Ebers Mitts +3",}
 	sets.ja['Benediction'] = {body="Piety Bliaut +2",}	
 
 
@@ -113,98 +141,57 @@ function get_sets()
     main="C. Palug Hammer",
     sub="Ammurapi Shield",
     ammo="Impatiens",
-    head="Ebers Cap +2",
+    head="Ebers Cap +3",
     body="Inyanga Jubbah +2",
-    hands="Ebers Mitts +2",
+    hands="Ebers Mitts +3",
     legs="Aya. Cosciales +2",
-    feet="Ebers Duckbills +2",
+    feet="Ebers Duckbills +3",
     neck={ name="Clr. Torque +1", augments={'Path: A',}},
     waist="Witful Belt",
     left_ear="Malignance Earring",
     right_ear="Loquac. Earring",
     left_ring="Lebeche Ring",
-    right_ring="Naji's Loop",
+    right_ring="Kishar Ring",
     back="Fi Follet Cape +1",
 }
 	
 	--Uses: Windower>res>spells AND Windower>res>skills
 --	sets.fc['Divine Magic'] = {}
-	sets.fc['Healing Magic'] = {
+
+	sets.fc['Healing Magic'] = set_combine(sets.fc.standard, 
+{
     main={ name="Queller Rod", augments={'Healing magic skill +15','"Cure" potency +10%','"Cure" spellcasting time -7%',}},
     sub="Sors Shield",
-    ammo="Impatiens",
-    head={ name="Kaykaus Mitra +1", augments={'MP+80','Spell interruption rate down +12%','"Cure" spellcasting time -7%',}},
-    body="Inyanga Jubbah +2",
-    hands="Ebers Mitts +2",
     legs="Ebers Pant. +3",
     feet={ name="Kaykaus Boots +1", augments={'MP+80','Spell interruption rate down +12%','"Cure" spellcasting time -7%',}},
-    neck={ name="Clr. Torque +1", augments={'Path: A',}},
-    waist="Witful Belt",
     left_ear="Nourish. Earring +1",
-    right_ear="Malignance Earring",
-    left_ring="Lebeche Ring",
-    right_ring="Naji's Loop",
-    back="Fi Follet Cape +1",
 }
+) 
 
 --	sets.fc['Enhancing Magic'] = {}
-	sets.fc['Enfeebling Magic'] = {
+
+	sets.fc['Enfeebling Magic'] = set_combine(sets.fc.standard, 
+{
     main="Daybreak",
-    sub="Ammurapi Shield",
-    ammo="Impatiens",
-    head="Ebers Cap +2",
-    body="Inyanga Jubbah +2",
-    hands="Ebers Mitts +2",
-    legs="Aya. Cosciales +2",
-    feet="Ebers Duckbills +2",
-    neck={ name="Clr. Torque +1", augments={'Path: A',}},
-    waist="Witful Belt",
-    left_ear="Malignance Earring",
-    right_ear="Loquac. Earring",
-    left_ring="Lebeche Ring",
-    right_ring="Naji's Loop",
-    back="Fi Follet Cape +1",
 }
+) 
 
 --	sets.fc['Elemental Magic'] = {}
 --	sets.fc['Dark Magic'] = {}
 --	sets.fc['Ninjutsu'] = {}
 
-	sets.fc['Cursna'] = {
-    main="C. Palug Hammer",
-    sub="Ammurapi Shield",
-    ammo="Impatiens",
-    head="Ebers Cap +2",
-    body="Inyanga Jubbah +2",
-    hands="Ebers Mitts +2",
+	sets.fc.healingnocure = set_combine(sets.fc.standard, 
+{
     legs="Ebers Pant. +3",
-    feet="Ebers Duckbills +2",
-    neck={ name="Clr. Torque +1", augments={'Path: A',}},
-    waist="Witful Belt",
-    left_ear="Malignance Earring",
-    right_ear="Loquac. Earring",
-    left_ring="Lebeche Ring",
-    right_ring="Naji's Loop",
-    back="Fi Follet Cape +1",
 }
+)
 
-	sets.fc.na = {
-    main="C. Palug Hammer",
-    sub="Ammurapi Shield",
-    ammo="Impatiens",
-    head="Ebers Cap +2",
-    body="Inyanga Jubbah +2",
-    hands="Ebers Mitts +2",
-    legs="Ebers Pant. +3",
-    feet="Ebers Duckbills +2",
-    neck={ name="Clr. Torque +1", augments={'Path: A',}},
-    waist="Witful Belt",
-    left_ear="Malignance Earring",
-    right_ear="Loquac. Earring",
-    left_ring="Lebeche Ring",
-    right_ring="Naji's Loop",
-    back="Fi Follet Cape +1",
-}
+	sets.fc['Cursna'] = sets.fc.healingnocure
+	sets.fc.na = sets.fc.healingnocure
+	sets.fc['Arise'] = sets.fc.healingnocure
+	sets.fc['Raise III'] = sets.fc.healingnocure
+	sets.fc['Raise II'] = sets.fc.healingnocure
+	sets.fc['Reraise IV'] = sets.fc.healingnocure
 
 
 --------------------- MAGIC SETS -----------------------
@@ -235,7 +222,7 @@ function get_sets()
     main={ name="Queller Rod", augments={'Healing magic skill +15','"Cure" potency +10%','"Cure" spellcasting time -7%',}},
     sub="Sors Shield",
     ammo="Ombre Tathlum +1",
-    head={ name="Kaykaus Mitra +1", augments={'MP+80','Spell interruption rate down +12%','"Cure" spellcasting time -7%',}},
+    head="Kaykaus Mitra +1",
     body="Ebers Bliaut +3",
     hands="Theophany Mitts +4",
     legs="Ebers Pant. +3",
@@ -260,8 +247,8 @@ function get_sets()
     feet="Theo. Duckbills +4",
     neck={ name="Clr. Torque +1", augments={'Path: A',}},
     waist="Embla Sash",
-    left_ear="Etiolation Earring",
-    right_ear="Mimir Earring",
+    right_ear="Etiolation Earring",
+    left_ear="Mimir Earring",
     left_ring="Murky Ring",
     right_ring="Stikini Ring",
     back={ name="Alaunus's Cape", augments={'MND+20','Eva.+20 /Mag. Eva.+20','Mag. Evasion+10','"Cure" potency +10%','Damage taken-5%',}},
@@ -271,17 +258,17 @@ function get_sets()
     main="Bunzi's Rod",
     sub="Ammurapi Shield",
     ammo="Hydrocera",
-    head="Ebers Cap +2",
+    head="Ebers Cap +3",
     body="Theo. Bliaut +2",
     hands="Piety Mitts +4",
     legs="Ebers Pant. +3",
     feet="Theo. Duckbills +4",
     neck="Null Loop",
-    waist="Null Belt",
+    waist="Obstin. Sash",
     left_ear="Alabaster Earring",
     right_ear="Vor Earring",
     left_ring="Metamor. Ring +1",
-    right_ring="Stikini Ring",
+    right_ring="Kishar Ring",
     back="Aurist's Cape +1",
 }
 
@@ -303,14 +290,30 @@ function get_sets()
     back="Aurist's Cape +1",
 }
 
---	sets.ma['Dark Magic'] = {}
+	sets.ma['Dark Magic'] = {
+    main="Bunzi's Rod",
+    sub="Ammurapi Shield",
+    ammo="Hydrocera",
+    head="Ebers Cap +3",
+    body="Theo. Bliaut +2",
+    hands="Piety Mitts +4",
+    legs="Ebers Pant. +3",
+    feet="Theo. Duckbills +4",
+    neck="Null Loop",
+    waist="Null Belt",
+    left_ear="Alabaster Earring",
+    left_ring="Metamor. Ring +1",
+    right_ring="Stikini Ring",
+    back="Aurist's Cape +1",
+}
+
 --	sets.ma['Ninjutsu'] = {}
 
 	sets.ma['Dispelga'] = {
     main="Daybreak",
     sub="Ammurapi Shield",
     ammo="Hydrocera",
-    head="Ebers Cap +2",
+    head="Ebers Cap +3",
     body="Theo. Bliaut +2",
     hands="Piety Mitts +4",
     legs="Ebers Pant. +3",
@@ -330,34 +333,34 @@ function get_sets()
     ammo="Ombre Tathlum +1",
     head="Inyanga tiara +2",
     body="Piety Bliaut +2",
-    hands="Ebers Mitts +2",
+    hands="Ebers Mitts +3",
     legs="Th. Pantaloons +2",
     feet="Theo. Duckbills +4",
     neck={ name="Clr. Torque +1", augments={'Path: A',}},
     waist="Embla Sash",
-    left_ear="Etiolation Earring",
-    right_ear="Alabaster Earring",
+    right_ear="Etiolation Earring",
+    left_ear="Alabaster Earring",
     left_ring="Murky Ring",
     right_ring="Defending Ring",
     back={ name="Alaunus's Cape", augments={'MND+20','Eva.+20 /Mag. Eva.+20','Mag. Evasion+10','"Cure" potency +10%','Damage taken-5%',}},
 }
 
 	sets.ma['Cursna'] = {
-    main={ name="Queller Rod", augments={'Healing magic skill +15','"Cure" potency +10%','"Cure" spellcasting time -7%',}},
+    main="Yagrush",
     sub="Sors Shield",
     ammo="Ombre Tathlum +1",
-    head={ name="Kaykaus Mitra +1", augments={'MP+80','Spell interruption rate down +12%','"Cure" spellcasting time -7%',}},
+    head="Kaykaus Mitra +1",
     body="Ebers Bliaut +3",
-    hands="Theophany Mitts +4",
+    hands="Fanatic Gloves",
     legs="Th. Pantaloons +2",
-    feet="Ebers Duckbills +2",
-    neck={ name="Clr. Torque +1", augments={'Path: A',}},
-    waist="Korin Obi",
+    feet="Vanya clogs",
+    neck="Malison Medallion",
+    waist="Embla sash",
     left_ear="Meili Earring",
     right_ear="Ebers Earring +1",
     left_ring="Menelaus's Ring",
-    right_ring="Stikini Ring",
-    back={ name="Alaunus's Cape", augments={'MND+20','Eva.+20 /Mag. Eva.+20','Mag. Evasion+10','"Cure" potency +10%','Damage taken-5%',}},
+    right_ring="Haoma's Ring",
+    back={ name="Alaunus's Cape", augments={'"Fast Cast"+10',}},
 }
 
 	BARELE_Index = 1
@@ -366,36 +369,36 @@ function get_sets()
 	BAR_STA_Names = {"Barparalyzra","Barsilencera","Barpoisonra","Barsleepra","Barblindra","Barpetra","Barvira","Baramnesra"}
 
 	sets.ma.na = {
-    main="Daybreak",
+    main="Yagrush",
     sub="Sors Shield",
     ammo="Ombre Tathlum +1",
-    head="Ebers Cap +2",
+    head="Ebers Cap +3",
     body="Ebers Bliaut +3",
-    hands="Ebers Mitts +2",
+    hands="Ebers Mitts +3",
     legs="Ebers Pant. +3",
-    feet="Ebers Duckbills +2",
+    feet="Ebers Duckbills +3",
     neck={ name="Clr. Torque +1", augments={'Path: A',}},
-    waist="Korin Obi",
-    left_ear="Etiolation Earring",
-    right_ear="Alabaster Earring",
-    left_ring="Murky Ring",
-    right_ring="Defending Ring",
-    back={ name="Alaunus's Cape", augments={'MND+20','Eva.+20 /Mag. Eva.+20','Mag. Evasion+10','"Cure" potency +10%','Damage taken-5%',}},
+    waist="Embla sash",
+    left_ear="Alabaster Earring",
+    right_ear="Loquac. Earring",
+    left_ring="Lebeche Ring",
+    right_ring="Kishar Ring",
+    back="Fi Follet Cape +1",
 }
 
 	sets.ma.bar = {
     main="Beneficus",
     sub="Ammurapi Shield",
     ammo="Ombre Tathlum +1",
-    head="Ebers Cap +2",
+    head="Ebers Cap +3",
     body="Ebers Bliaut +3",
-    hands="Ebers Mitts +2",
+    hands="Ebers Mitts +3",
     legs="Piety Pantaln. +2",
-    feet="Ebers Duckbills +2",
+    feet="Ebers Duckbills +3",
     neck={ name="Clr. Torque +1", augments={'Path: A',}},
     waist="Embla Sash",
-    left_ear="Etiolation Earring",
-    right_ear="Mimir Earring",
+    right_ear="Etiolation Earring",
+    left_ear="Mimir Earring",
     left_ring="Murky Ring",
     right_ring="Stikini Ring",
     back={ name="Alaunus's Cape", augments={'MND+20','Eva.+20 /Mag. Eva.+20','Mag. Evasion+10','"Cure" potency +10%','Damage taken-5%',}},
@@ -407,7 +410,7 @@ function get_sets()
     main={ name="Queller Rod", augments={'Healing magic skill +15','"Cure" potency +10%','"Cure" spellcasting time -7%',}},
     sub="Sors Shield",
     ammo="Ombre Tathlum +1",
-    head={ name="Kaykaus Mitra +1", augments={'MP+80','Spell interruption rate down +12%','"Cure" spellcasting time -7%',}},
+    head="Kaykaus Mitra +1",
     body="Theo. Bliaut +2",
     hands="Theophany Mitts +4",
     legs="Ebers Pant. +3",
@@ -468,7 +471,7 @@ areas.towns = S{
 --  NA and BAR spell   --
 -------------------------
 
-NaSpells = S {'Blindna', 'Esuna', 'Paralyna', 'Poisona', 'Silena', 'Stona', 'Viruna'}
+NaSpells = S {'Blindna', 'Esuna', 'Paralyna', 'Poisona', 'Silena', 'Stona', 'Viruna', 'Erase'}
 
 BarSpells = S {'Barblizzara','Baraera','Barfira','Barstonra','Barthundra','Barwatera','Barsleepra','Barpoisonra','Barparalyzra','Barblindra','Barsilencera','Barpetra','Barvira','Baramnesra'}
 
