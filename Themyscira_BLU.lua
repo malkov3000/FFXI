@@ -571,49 +571,47 @@ end
 
 
 ---
---- AFTERCAST
+--- GEAR EQUIP HELPER
 ---
-
-function aftercast(spell)
-
-	if player.status == 'Engaged' and buffactive['Aftermath: Lv.3'] then
-		equip(set_combine((sets.tp[TP_Set_Names[TP_Index]]), sets.tp.AM3))
-	elseif player.status == 'Engaged' and not buffactive['Aftermath: Lv.3'] then
-		equip(sets.tp[TP_Set_Names[TP_Index]]) 
+function equip_gear()
+	if player.status == 'Engaged' then
+		if player.equipment.main == 'Tizona' and buffactive['Aftermath: Lv.3'] then
+			equip(set_combine(sets.tp[TP_Set_Names[TP_Index]], sets.tp.AM3))
+		else
+			equip(sets.tp[TP_Set_Names[TP_Index]])
+		end
 	elseif areas.towns:contains(world.area) then 
 		equip(sets.idle.town) 
 	else
 		equip(sets.idle.dt) 
 	end
-	
-    if sets.wep and sets.wep[WEP_Set_Names[WEP_Index]] then
-        equip(sets.wep[WEP_Set_Names[WEP_Index]])
-	end
 
+	if sets.wep and sets.wep[WEP_Set_Names[WEP_Index]] then
+		equip(sets.wep[WEP_Set_Names[WEP_Index]])
+	end
 end
 
+---
+--- AFTERCAST
+---
+function aftercast(spell)
+	equip_gear()
+end
 
 ---
---- Status change
+--- STATUS CHANGE
 ---
-
 function status_change(new, old)
+	equip_gear()
+end
 
--- Status changes
-	if new == 'Engaged' and buffactive['Aftermath: Lv.3'] then
-		equip(set_combine((sets.tp[TP_Set_Names[TP_Index]]), sets.tp.AM3))
-	elseif new == 'Engaged' and not buffactive['Aftermath: Lv.3'] then
-		equip(sets.tp[TP_Set_Names[TP_Index]]) 
-	elseif areas.towns:contains(world.area) then 
-		equip(sets.idle.town) 
-	else
-		equip(sets.idle.dt) 
+---
+--- BUFF CHANGE
+---
+function buff_change(name, gain)
+	if name == 'Aftermath: Lv.3' and player.status == 'Engaged' then
+		equip_gear()
 	end
-	
-    if sets.wep and sets.wep[WEP_Set_Names[WEP_Index]] then
-        equip(sets.wep[WEP_Set_Names[WEP_Index]])
-	end
-	
 end
 
 
