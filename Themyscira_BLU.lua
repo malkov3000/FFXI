@@ -533,22 +533,6 @@ function midcast(spell)
 	if sets.ma[spell.english] then 
 		equip(sets.ma[spell.english]) 
 	end
-	
--- Weapon Skill
-	if spell.type == 'WeaponSkill' and player.tp >= 1000 then  
-		equip(sets.ws.standard) 
-	end
-	if sets.ws[spell.english] and player.tp >= 1000 then  
-		equip(sets.ws[spell.english]) 
-	end
-	
--- Job Ability
-	if sets.ja[spell.type] then 
-		equip(sets.ja[spell.type]) 
-	end
-	if sets.ja[spell.english] then 
-		equip(sets.ja[spell.english]) 
-	end
 
 -- Blue Magic Midcast uses spell lists
 	if blu_cure:contains(spell.english) then
@@ -575,7 +559,7 @@ end
 ---
 function equip_gear()
 	if player.status == 'Engaged' then
-		if player.equipment.main == 'Tizona' and buffactive['Aftermath: Lv.3'] then
+		if WEP_Set_Names[WEP_Index] == 'Tizona' and buffactive['Aftermath: Lv.3'] and TP_Set_Names[TP_Index] ~= 'DT' then
 			equip(set_combine(sets.tp[TP_Set_Names[TP_Index]], sets.tp.AM3))
 		else
 			equip(sets.tp[TP_Set_Names[TP_Index]])
@@ -624,13 +608,13 @@ function self_command(command)
         TP_Index = TP_Index +1 
         if TP_Index > #TP_Set_Names then TP_Index = 1 end 
         send_command('@input /echo ----- Engaged Set changed to -----> '..TP_Set_Names[TP_Index])
-        equip(sets.tp[TP_Set_Names[TP_Index]]) 
+        equip_gear()
     elseif command == 'cyclewep' then 
 		equip({sub = "empty"}) 
         WEP_Index = WEP_Index +1 
         if WEP_Index > #WEP_Set_Names then WEP_Index = 1 end 
         send_command('@input /echo ----- Weapon Set changed to -----> '..WEP_Set_Names[WEP_Index])
-        equip(sets.wep[WEP_Set_Names[WEP_Index]]) 
+        equip_gear()
 	elseif command == 'ws1' then
 		send_command('@input /ws "'..WSLIST[WEP_Set_Names[WEP_Index]][1]..'" <t>')
 	elseif command == 'ws2' then
@@ -650,20 +634,8 @@ end
 -- Isolated Event Handler
 -- This handles the zone change safely without nesting bugs or scope crashes
 function handle_zone_gear_swap(new_zone_id, old_zone_id)
-    -- Safety validation gate: prevents indexing nil 'areas' values
     if areas and areas.towns and player then
-        if player.status == 'Engaged' then 
-            equip(sets.tp[TP_Set_Names[TP_Index]]) 
-        elseif areas.towns:contains(world.area) then 
-            equip(sets.idle.town) 
-        else
-            equip(sets.idle.dt) 
-        end
-        
-        -- Confirms weapon selections update through transitions safely
-        if sets.wep and sets.wep[WEP_Set_Names[WEP_Index]] then
-            equip(sets.wep[WEP_Set_Names[WEP_Index]])
-        end
+        equip_gear()
     end
 end
 
