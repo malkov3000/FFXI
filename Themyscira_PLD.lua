@@ -63,9 +63,9 @@ function get_sets()
 	--> Use "/console gs c cyclewep" to cycle modes!
 	--
 
-	WEP_Set_Names = {"PDT","MDT","WS","STUN","DW"}
+	WEP_Set_Names = {"RES","MDT","WS","STUN","DW"}
 
-	sets.wep.PDT = {
+	sets.wep.RES = {
     main="Malignance Sword",
     sub="Duban",
 }	
@@ -129,7 +129,7 @@ function get_sets()
     waist="Null Belt",
     left_ear="Alabaster Earring",
     right_ear="Crep. Earring",
-    right_ring="Chirich Ring",
+    right_ring="Chirich Ring +1",
     left_ring="Gelatinous Ring +1",
     back="Null Shawl",
 }
@@ -231,7 +231,7 @@ function get_sets()
     ammo="Sapience orb",
     head={ name="Carmine Mask +1", augments={'Accuracy+20','Mag. Acc.+12','"Fast Cast"+4',}},
     body="Rev. Surcoat +3",
-    hands="Rev. Gauntlets +3",
+    hands="Odyssean gauntlets",
     legs="Enif Cosciales",
     feet="Chev. Sabatons +3",
     neck="Voltsurge torque",
@@ -259,7 +259,7 @@ function get_sets()
     ammo="Staunch Tathlum +1",
     head={ name="Souv. Schaller +1", augments={'HP+105','Enmity+9','Potency of "Cure" effect received +15%',}},
     body="Chev. Cuirass +3",
-    hands="Cab. Gauntlets +2",
+    hands={ name="Souv. Handsch. +1", augments={'HP+105','Enmity+9','Potency of "Cure" effect received +15%',}},
     legs={ name="Carmine Cuisses +1", augments={'HP+80','STR+12','INT+12',}},
     feet="Chev. Sabatons +3",
     neck="Moonbeam Necklace",

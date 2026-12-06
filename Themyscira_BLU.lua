@@ -111,31 +111,26 @@ function get_sets()
     legs="Malignance Tights",
     feet="Malignance Boots",
     neck={ name="Mirage Stole +2", augments={'Path: A',}},
-    waist="Kentarch Belt +1",
+    waist="Sailfi belt +1",
     left_ear="Alabaster Earring",
-    right_ear="Dedition Earring",
+    right_ear="Cessance earring",
     left_ring="Murky Ring",
     right_ring="Epona's Ring",
     back={ name="Rosmerta's Cape", augments={'DEX+20','Accuracy+20 Attack+20','DEX+10','"Dual Wield"+10','Damage taken-5%',}},
 }
 
-	sets.tp.DW0 = {
-    ammo="Coiste Bodhar",
-    head="Malignance Chapeau",
-    body="Malignance Tabard",
-    hands="Malignance Gloves",
-    legs="Malignance Tights",
-    feet="Malignance Boots",
-    neck={ name="Mirage Stole +2", augments={'Path: A',}},
-    waist="Kentarch Belt +1",
-    left_ear="Alabaster Earring",
-    right_ear="Dedition Earring",
-    left_ring="Murky Ring",
-    right_ring="Epona's Ring",
+	sets.tp.DW0 = set_combine(sets.tp.TP, 
+{
     back="Null Shawl",
 }
-
+) 
 	sets.tp.DT = sets.idle.dt
+	
+	sets.tp.AM3 = {
+    right_ear="Dedition Earring",
+    waist="Kentarch Belt +1",
+    right_ring="Chirich Ring +1",
+}
 
 
 ----------------------- WS SETS ------------------------
@@ -144,11 +139,11 @@ function get_sets()
 
 	-- WS set here
 	sets.ws.standard = {
-    ammo="Oshasha's treatise",
+    ammo="Crepuscular Pebble",
     head="Hashishin Kavuk +3",
-    body="Assim. Jubbah +4",
+    body="Nyame Mail",
     hands="Nyame Gauntlets",
-    legs="Luhlaza Shalwar +4",
+    legs="Nyame flanchard",
     feet="Nyame sollerets",
     neck="Mirage Stole +2",
     waist="Sailfi Belt +1",
@@ -468,21 +463,22 @@ blu_phy = S {'Asuran Claws', 'Bilgestorm', 'Bludgeon', 'Body Slam', 'Feather Sto
 'Smite of Rage', 'Spinal Cleave', 'Spiral Spin', 'Sweeping Gouge', 'Terror Touch', 'Battle Dance', 'Bloodrake', 'Death Scissors', 'Dimensional Death', 'Empty Thrash', 'Quadrastrike', 'Uppercut', 
 'Tourbillion', 'Thrashing Assault', 'Vertical Cleave', 'Whirl of Rage', 'Amorphic Spikes', 'Barbed Crescent', 'Claw Cyclone', 'Disseverment', 'Foot Kick', 'Frenetic Rip', 'Goblin Rush', 
 'Hysteric Barrage', 'Paralyzing Triad', 'Seedspray', 'Sinker Drill', 'Vanity Dive', 'Cannonball', 'Delta Thrust', 'Glutinous Dart', 'Grand Slam', 'Quad. Continuum', 'Sprout Smack', 
-'Benthic Typhoon', 'Helldive', 'Hydro Shot', 'Jet Stream', 'Pinecone Bomb', 'Wild Oats', 'Sweeping Gouge', 'Sudden Lunge'}
+'Benthic Typhoon', 'Helldive', 'Hydro Shot', 'Jet Stream', 'Pinecone Bomb', 'Wild Oats', 'Sudden Lunge'}
 
 blu_mab = S {'Acrid Stream', 'Anvil Lightning', 'Crashing Thunder', 'Charged Whisker', 'Droning Whirlwind', 'Firespit', 'Foul Waters', 'Gates of Hades', 'Leafstorm', 'Molting Plumage', 
 'Nectarous Deluge', 'Polar Roar', 'Regurgitation', 'Rending Deluge', 'Scouring Spate', 'Searing Tempest', 'Spectral Floe', 'Subduction', 'Tem. Upheaval', 'Thermal Pulse', 
-'Thunderbolt', 'Uproot', 'Water Bomb', 'Atra. Libations', 'Blood Saber', 'Dark Orb', 'Death Ray', 'Eyes On Me', 'Blazing Bound', 'Evryone. Grudge', 'Palling Salvo', 'Tenebral Crush', 
+'Thunderbolt', 'Uproot', 'Water Bomb', 'Dark Orb', 'Death Ray', 'Eyes On Me', 'Blazing Bound', 'Evryone. Grudge', 'Palling Salvo', 'Tenebral Crush', 
 'Blinding Fulgor', 'Diffusion Ray', 'Ice Break', 'Magic Hammer', 'Rail Cannon', 'Retinal Glare', 'Sandspin', 'Vapor Spray'}
 				   
-blu_macc = S {'Blastbomb', 'Dream Flower', 'Sheep Song','Feather Tickle','Light of Penance', 'MP Drainkiss', 'Entomb','Silent Storm', 'Reaving Wind'}
+blu_macc = S {'Blastbomb', 'Dream Flower', 'Sheep Song', 'Feather Tickle', 'Light of Penance', 'MP Drainkiss', 'Entomb', 'Silent Storm', 'Reaving Wind'}
 
-blu_skill = S {'Diamondhide', 'Metallic Body', 'Magic Barrier', 'Occultation', 'Atra. Libations', 'Digest', 'Blood Saber', 'Osmosis', 'Retinal Glare'}
+blu_skill = S {'Diamondhide', 'Metallic Body', 'Magic Barrier', 'Occultation', 'Atra. Libations', 'Digest', 'Blood Saber', 'Osmosis'}
 
 blu_rupt = S {'Barrier Tusk', 'Cocoon', 'Erratic Flutter', 'Harden Shell', 'Orcish Counterstance', 'Plasma Charge', 'Pyric Bulwark', 'Memento Mori', 'Nat. Meditation', 'Reactor Cool', 'Saline Coat', 
-'Feather Barrier', 'Refueling', 'Warm-Up', 'Zephyr Mantle', 'Reactor Cool', 'Plasma Charge', 'Amplification', 'Mighty Guard', 'Carcharian Verve', 'Magic Barrier'}
+'Feather Barrier', 'Refueling', 'Warm-Up', 'Zephyr Mantle', 'Amplification', 'Mighty Guard', 'Carcharian Verve'}
 					 
 blu_bre = S {'Bad Breath', 'Poison Breath', 'Radiant Breath', 'Frost Breath', 'Heat Breath', 'Thunder Breath', 'Wind Breath'}
+
 
 
 ----------------
@@ -580,8 +576,10 @@ end
 
 function aftercast(spell)
 
-	if player.status == 'Engaged' then 
-        equip(sets.tp[TP_Set_Names[TP_Index]]) 
+	if player.status == 'Engaged' and buffactive['Aftermath: Lv.3'] then
+		equip(set_combine((sets.tp[TP_Set_Names[TP_Index]]), sets.tp.AM3))
+	elseif player.status == 'Engaged' and not buffactive['Aftermath: Lv.3'] then
+		equip(sets.tp[TP_Set_Names[TP_Index]]) 
 	elseif areas.towns:contains(world.area) then 
 		equip(sets.idle.town) 
 	else
@@ -602,8 +600,10 @@ end
 function status_change(new, old)
 
 -- Status changes
-	if new == 'Engaged' then 
-        equip(sets.tp[TP_Set_Names[TP_Index]]) 
+	if new == 'Engaged' and buffactive['Aftermath: Lv.3'] then
+		equip(set_combine((sets.tp[TP_Set_Names[TP_Index]]), sets.tp.AM3))
+	elseif new == 'Engaged' and not buffactive['Aftermath: Lv.3'] then
+		equip(sets.tp[TP_Set_Names[TP_Index]]) 
 	elseif areas.towns:contains(world.area) then 
 		equip(sets.idle.town) 
 	else

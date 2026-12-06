@@ -134,7 +134,7 @@ function get_sets()
     waist="Sailfi Belt +1",
     left_ear="Schere Earring",
     right_ear={ name="Boii Earring +1", augments={'System: 1 ID: 1676 Val: 0','Accuracy+12','Mag. Acc.+12','Crit.hit rate+4',}},
-    right_ring="Chirich Ring",
+    right_ring="Chirich Ring +1",
     left_ring="Niqmaddu Ring",
     back={ name="Cichol's Mantle", augments={'Accuracy+20 Attack+20','"Dbl.Atk."+10','Phys. dmg. taken-10%',}},
 }	
