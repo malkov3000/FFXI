@@ -270,7 +270,7 @@ function get_sets()
     right_ear="Alabaster Earring",
     left_ring="Apeile Ring +1", 
     right_ring="Murky Ring", 
-    back={ name="Rudianos's Mantle", augments={'HP+60','Eva.+20 /Mag. Eva.+20','"Cure" potency +10%','Spell interruption rate down-10%',}},
+    back={ name="Rudianos's Mantle", augments={'HP+60','Eva.+20 /Mag. Eva.+20','Enmity+10','Spell interruption rate down-10%',}},
 }
 
 	--Uses: Windower>res>spells AND Windower>res>skills
