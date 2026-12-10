@@ -33,7 +33,14 @@ function get_sets()
 
 ----------------------- IDLE SETS ----------------------
 
+	IDLE_Index = 1
 	sets.idle = {} 
+
+	--
+	--> Use "/console gs c cycleidle" to cycle modes!
+	--
+
+	IDLE_Set_Names = {"DT","MDT"}
 
 	sets.idle.town = {
     ammo="Staunch Tathlum +1",
@@ -52,7 +59,23 @@ function get_sets()
 	augments={'HP+60','Eva.+20 /Mag. Eva.+20','Mag. Evasion+10','Enmity+10','Occ. inc. resist. to stat. ailments+10',}},
 }
 
-	sets.idle.dt = sets.idle.town
+	sets.idle.DT = sets.idle.town
+
+	sets.idle.MDT = {
+    ammo="Staunch Tathlum +1",
+    head="Sakpata's Helm",
+    body="Sakpata's Plate",
+    hands="Sakpata's Gauntlets",
+    legs="Sakpata's Cuisses",
+    feet="Sakpata's Leggings",
+    neck="Unmoving Collar +1",
+    waist="Null Belt",
+    left_ear="Etiolation Earring",
+    right_ear="Alabaster Earring",
+    left_ring="Apeile Ring +1",
+    right_ring="Murky Ring",
+    back={ name="Rudianos's Mantle", augments={'HP+60','Eva.+20 /Mag. Eva.+20','Mag. Evasion+10','Enmity+10','Occ. inc. resist. to stat. ailments+10',}},
+}
 
 
 ----------------------- WEAPON SETS --------------------
@@ -103,7 +126,7 @@ function get_sets()
 
 	TP_Set_Names = {"DT","HYBRID","TP"}
 	
-	sets.tp.DT = sets.idle.dt
+	sets.tp.DT = sets.idle.DT
 	
 	sets.tp.HYBRID = {
     ammo="Coiste Bodhar",
@@ -214,7 +237,8 @@ function get_sets()
 	sets.ja['Rampart'] = set_combine(sets.hate.high, {head="Cab. Coronet +1",})  
 	sets.ja['Divine Emblem'] = set_combine(sets.hate.high, {feet="Chev. Sabatons +3",})  
 	sets.ja['Sentinel'] = set_combine(sets.hate.high, {feet="Cab. Leggings +2",})  
-	sets.ja['Shield Bash'] = set_combine(sets.hate.high, {hands="Cab. Gauntlets +2",})  
+	sets.ja['Shield Bash'] = set_combine(sets.hate.high, {hands="Cab. Gauntlets +2",}) 
+	sets.ja['Chivalry'] = set_combine(sets.hate.high, {hands="Cab. Gauntlets +2",})  	
 	sets.ja['Holy Circle'] = set_combine(sets.hate.high, {feet="Rev. Leggings +4",})  
 
 
@@ -401,7 +425,7 @@ function equip_gear()
 	elseif areas.towns:contains(world.area) then 
 		equip(sets.idle.town) 
 	else
-		equip(sets.idle.dt) 
+		equip(sets.idle[IDLE_Set_Names[IDLE_Index]])
 	end
 	if sets.wep and sets.wep[WEP_Set_Names[WEP_Index]] then
 		equip(sets.wep[WEP_Set_Names[WEP_Index]])
@@ -436,6 +460,11 @@ function self_command(command)
         WEP_Index = WEP_Index +1 
         if WEP_Index > #WEP_Set_Names then WEP_Index = 1 end 
         send_command('@input /echo ----- Weapon Set changed to -----> '..WEP_Set_Names[WEP_Index])
+        equip_gear()
+    elseif command == 'cycleidle' then 
+        IDLE_Index = IDLE_Index +1 
+        if IDLE_Index > #IDLE_Set_Names then IDLE_Index = 1 end 
+        send_command('@input /echo ----- Idle Set changed to -----> '..IDLE_Set_Names[IDLE_Index])
         equip_gear()
     end
 end
