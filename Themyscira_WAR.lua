@@ -197,6 +197,7 @@ function get_sets()
 
 	sets.fc.standard = {
     ammo="Impatiens",
+    hands="Odyssean gauntlets", 
     feet={ name="Odyssean Greaves", augments={'Mag. Acc.+8','Phys. dmg. taken -4%','DEX+10','"Mag.Atk.Bns."+11',}},
     neck="Voltsurge Torque",
     left_ear="Loquac. Earring",
@@ -250,11 +251,6 @@ areas.towns = S{
 }
 
 
-----------------
----- SCRIPT ----
-----------------
-
-
 ---
 --- PRECAST
 ---
@@ -298,63 +294,37 @@ function midcast(spell)
 	if sets.ma[spell.english] then 
 		equip(sets.ma[spell.english]) 
 	end
--- Weapon Skill
-	if spell.type == 'WeaponSkill' and player.tp >= 1000 then 
-		equip(sets.ws.standard) 
-	end
-	if sets.ws[spell.english] and player.tp >= 1000 then 
-		equip(sets.ws[spell.english]) 	
-	end	
--- Job Ability
-	if sets.ja[spell.type] then 
-		equip(sets.ja[spell.type]) 
-	end
-	if sets.ja[spell.english] then 
-		equip(sets.ja[spell.english]) 
-	end	
 end
 
+
+---
+--- GEAR EQUIP HELPER
+---
+function equip_gear()
+	if player.status == 'Engaged' then
+		equip(sets.tp[TP_Set_Names[TP_Index]])
+	elseif areas.towns:contains(world.area) then 
+		equip(sets.idle.town) 
+	else
+		equip(sets.idle.dt)
+	end
+	if sets.wep and sets.wep[WEP_Set_Names[WEP_Index]] then
+		equip(sets.wep[WEP_Set_Names[WEP_Index]])
+	end
+end
 
 ---
 --- AFTERCAST
 ---
-
 function aftercast(spell)
-
-	if player.status == 'Engaged' then 
-        equip(sets.tp[TP_Set_Names[TP_Index]]) 
-	elseif areas.towns:contains(world.area) then 
-		equip(sets.idle.town) 
-	else
-		equip(sets.idle.dt) 
-	end
-	
-    if sets.wep and sets.wep[WEP_Set_Names[WEP_Index]] then
-        equip(sets.wep[WEP_Set_Names[WEP_Index]])
-	end
-
+	equip_gear()
 end
 
-
 ---
---- Status change
+--- STATUS CHANGE
 ---
-
 function status_change(new, old)
-
--- Status changes
-	if new == 'Engaged' then 
-        equip(sets.tp[TP_Set_Names[TP_Index]]) 
-	elseif areas.towns:contains(world.area) then 
-		equip(sets.idle.town) 
-	else
-		equip(sets.idle.dt) 
-	end
-	
-    if sets.wep and sets.wep[WEP_Set_Names[WEP_Index]] then
-        equip(sets.wep[WEP_Set_Names[WEP_Index]])
-	end
-	
+	equip_gear()
 end
 
 
@@ -386,39 +356,23 @@ function self_command(command)
 end
 
 
---------------------------------------------
----- (Must stay at the absolute bottom) ----
---------------------------------------------
-
--- Isolated Event Handler
--- This handles the zone change safely without nesting bugs or scope crashes
+--
+-- Zone Event Handler
+--
 function handle_zone_gear_swap(new_zone_id, old_zone_id)
-    -- Safety validation gate: prevents indexing nil 'areas' values
     if areas and areas.towns and player then
-        if player.status == 'Engaged' then 
-            equip(sets.tp[TP_Set_Names[TP_Index]]) 
-        elseif areas.towns:contains(world.area) then 
-            equip(sets.idle.town) 
-        else
-            equip(sets.idle.dt) 
-        end
-        
-        -- Confirms weapon selections update through transitions safely
-        if sets.wep and sets.wep[WEP_Set_Names[WEP_Index]] then
-            equip(sets.wep[WEP_Set_Names[WEP_Index]])
-        end
+        equip_gear()
     end
 end
 
--- Registers the zone change hook cleanly after all functions are fully loaded
+-- Register the zone change hook cleanly after all functions are fully loaded
 my_zone_event = windower.register_event('zone change', handle_zone_gear_swap)
 
--- Safely cleans up the background listener when changing jobs or reloading
+-- Safely clean up the background listener when changing jobs or reloading
 function file_unload()
     if my_zone_event then
         windower.unregister_event(my_zone_event)
         my_zone_event = nil
-        -- THIS LINE CONFIRMS THE UNLOAD HAPPENED:
         windower.add_to_chat(121, '--- Gearswap cleanup successful! ---')
     end
 end 

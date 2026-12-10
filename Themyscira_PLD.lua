@@ -73,7 +73,7 @@ function get_sets()
     left_ear="Etiolation Earring",
     right_ear="Alabaster Earring",
     left_ring="Apeile Ring +1",
-    right_ring="Murky Ring",
+    right_ring="Vexer Ring +1",
     back={ name="Rudianos's Mantle", augments={'HP+60','Eva.+20 /Mag. Eva.+20','Mag. Evasion+10','Enmity+10','Occ. inc. resist. to stat. ailments+10',}},
 }
 
