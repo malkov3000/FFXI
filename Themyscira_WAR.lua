@@ -189,6 +189,10 @@ function get_sets()
 	sets.ja['Restraint'] = {
     hands="Boii Mufflers +3",
 	}
+	
+	sets.ja['Blood Rage'] = {
+    body="Boii Lorica +3",
+	}
 
 
 --------------------- FASTCAST SETS --------------------
