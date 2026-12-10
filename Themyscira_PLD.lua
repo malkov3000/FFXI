@@ -25,9 +25,9 @@ send_command('wait 4; input /macro set 1')
 send_command('input /blockhelp on') 
 
 
----------------------
-------- SETS --------
----------------------
+----------------
+---- SETS ------
+----------------
 
 function get_sets()
 
@@ -44,8 +44,8 @@ function get_sets()
     feet={ name="Rev. Leggings +4", priority = 127},
     neck={ name="Unmoving Collar +1", priority = 200},
     waist="Null Belt",
-    left_ear={ name="Alabaster Earring", priority = 100},
-    right_ear={ name="Etiolation Earring", priority = 50},
+    right_ear={ name="Alabaster Earring", priority = 100},
+    left_ear={ name="Etiolation Earring", priority = 50},
     right_ring="Shneddick Ring",
     left_ring={ name="Gelatinous Ring +1", priority = 100},
     back={ name="Rudianos's Mantle", augments={'HP+60','Eva.+20 /Mag. Eva.+20','Mag. Evasion+10','Enmity+10','Occ. inc. resist. to stat. ailments+10',}},
@@ -63,9 +63,14 @@ function get_sets()
 	--> Use "/console gs c cyclewep" to cycle modes!
 	--
 
-	WEP_Set_Names = {"RES","MDT","WS","STUN","DW"}
+	WEP_Set_Names = {"PDT","MEVA","MDT","WSD","STUN"}
 
-	sets.wep.RES = {
+	sets.wep.PDT = {
+    main="Burtgang",
+    sub="Duban",
+}	
+
+	sets.wep.MEVA = {
     main="Malignance Sword",
     sub="Duban",
 }	
@@ -75,7 +80,7 @@ function get_sets()
     sub="Aegis",
 }	
 
-	sets.wep.WS = {
+	sets.wep.WSD = {
     main="Naegling",
     sub="Blurred Shield +1",
 }	
@@ -85,24 +90,22 @@ function get_sets()
     sub="Potent grip",
 }	
 
-	sets.wep.DW = {
-    main="Naegling",
-    sub="Thibron",
-}	
-	
 
+	
 ----------------------- TP SETS ------------------------
 
-	TP_Index = 1 --Don't Change!
-	sets.tp = {} --Leave Empty!
+	TP_Index = 1 
+	sets.tp = {} 
 
 	--
 	--> Use "/console gs c cycletp" to cycle modes!
 	--
 
-	TP_Set_Names = {"TP","TP2"}
+	TP_Set_Names = {"DT","HYBRID","TP"}
 	
-	sets.tp.TP = {
+	sets.tp.DT = sets.idle.dt
+	
+	sets.tp.HYBRID = {
     ammo="Coiste Bodhar",
     head="Chev. Armet +3",
     body="Sakpata's Plate",
@@ -111,14 +114,14 @@ function get_sets()
     feet="Rev. Leggings +4", 
     neck="Null loop",
     waist="Null Belt",
-    left_ear="Alabaster Earring",
-    right_ear="Crep. Earring",
-    right_ring="Chirich Ring",
+    right_ear="Alabaster Earring",
+    left_ear="Crep. Earring",
+    right_ring="Chirich Ring +1",
     left_ring="Gelatinous Ring +1",
     back="Null Shawl",
 }
 
-	sets.tp.TP2 = {
+	sets.tp.TP = {
     ammo="Coiste Bodhar",
     head="Sakpata's Helm",
     body="Sakpata's Plate",
@@ -127,10 +130,10 @@ function get_sets()
     feet="Sakpata's Leggings", 
     neck="Null loop",
     waist="Null Belt",
-    left_ear="Alabaster Earring",
-    right_ear="Crep. Earring",
+    right_ear="Alabaster Earring",
+    left_ear="Cessance earring",
     right_ring="Chirich Ring +1",
-    left_ring="Gelatinous Ring +1",
+    left_ring="Chirich Ring",
     back="Null Shawl",
 }
 	
@@ -171,8 +174,8 @@ function get_sets()
     feet="Chev. Sabatons +3",
     neck={ name="Unmoving Collar +1", priority = 200},
     waist={ name="Plat. Mog. Belt", priority = 1000},
-    left_ear="Alabaster Earring",
-    right_ear="Etiolation Earring",
+    right_ear="Alabaster Earring",
+    left_ear="Etiolation Earring",
     right_ring="Apeile Ring +1",
     left_ring="Gelatinous Ring +1",
     back={ name="Rudianos's Mantle", augments={'HP+60','Eva.+20 /Mag. Eva.+20','Mag. Evasion+10','Enmity+10','Occ. inc. resist. to stat. ailments+10',}},
@@ -228,19 +231,19 @@ function get_sets()
 	sets.fc = {} 
 
 	sets.fc.standard = {
-    ammo="Sapience orb",
-    head={ name="Carmine Mask +1", augments={'Accuracy+20','Mag. Acc.+12','"Fast Cast"+4',}},
-    body="Rev. Surcoat +3",
-    hands="Odyssean gauntlets",
-    legs="Enif Cosciales",
-    feet="Chev. Sabatons +3",
-    neck="Voltsurge torque",
+    ammo="Sapience orb", --2%
+    head={ name="Carmine Mask +1", augments={'Accuracy+20','Mag. Acc.+12','"Fast Cast"+4',}}, --14%
+    body="Rev. Surcoat +3",  --10%
+    hands="Odyssean gauntlets", --5%
+    legs="Enif Cosciales", --8%
+    feet="Chev. Sabatons +3", --13%
+    neck="Voltsurge torque", --4%
     waist={ name="Plat. Mog. Belt", priority = 1000},
-    left_ear="Alabaster Earring",
-    right_ear="Loquac. Earring",
-    right_ring="Kishar Ring",
-    left_ring="Naji's loop",
-    back={ name="Rudianos's Mantle", augments={'"Fast Cast"+10',}},
+    right_ear="Alabaster Earring",
+    left_ear="Loquac. Earring", --2%
+    right_ring="Kishar Ring", --4%
+    left_ring="Gelatinous Ring +1",
+    back={ name="Rudianos's Mantle", augments={'"Fast Cast"+10',}}, --10%
 }
 	
 	sets.fc['Healing Magic'] = set_combine(sets.fc.standard, 
@@ -254,29 +257,33 @@ function get_sets()
 
 	sets.ma = {} 
 	
-	--Uses: Windower>res>spells AND Windower>res>skills
-	sets.ma['Divine Magic'] = {
-    ammo="Staunch Tathlum +1",
-    head={ name="Souv. Schaller +1", augments={'HP+105','Enmity+9','Potency of "Cure" effect received +15%',}},
-    body="Chev. Cuirass +3",
-    hands={ name="Souv. Handsch. +1", augments={'HP+105','Enmity+9','Potency of "Cure" effect received +15%',}},
-    legs={ name="Carmine Cuisses +1", augments={'HP+80','STR+12','INT+12',}},
-    feet="Chev. Sabatons +3",
-    neck="Moonbeam Necklace",
-    waist="Plat. Mog. Belt",
-    left_ear="Knightly Earring",
-    right_ear={ name="Chev. Earring +1", augments={'System: 1 ID: 1676 Val: 0','Accuracy+15','Mag. Acc.+15','Damage taken-5%',}},
-    left_ring="Apeile Ring +1",
-    right_ring="Murky Ring",
+	sets.ma.SIRD = {
+    ammo="Staunch Tathlum +1", 
+    head="Souv. Schaller +1",  
+    body="Chev. Cuirass +3", 
+    hands="Souv. Handsch. +1", 
+    legs="Carmine Cuisses +1", 
+    feet="Chev. Sabatons +3", 
+    neck="Moonbeam Necklace", 
+    waist={ name="Plat. Mog. Belt", priority = 1000},
+    left_ear="Knightly Earring", 
+    right_ear="Alabaster Earring",
+    left_ring="Apeile Ring +1", 
+    right_ring="Murky Ring", 
     back={ name="Rudianos's Mantle", augments={'HP+60','Eva.+20 /Mag. Eva.+20','"Cure" potency +10%','Spell interruption rate down-10%',}},
 }
 
+	--Uses: Windower>res>spells AND Windower>res>skills
+	sets.ma['Divine Magic'] = sets.ma.SIRD
+	sets.ma['Enhancing Magic'] = sets.ma.SIRD
+	sets.ma['Blue Magic'] = sets.ma.SIRD
+	
 	sets.ma['Healing Magic'] = {
     ammo="Staunch Tathlum +1",
-    head={ name="Souv. Schaller +1", augments={'HP+105','Enmity+9','Potency of "Cure" effect received +15%',}},
-    body={ name="Souv. Cuirass +1", augments={'HP+105','Enmity+9','Potency of "Cure" effect received +15%',}},
+    head="Souv. Schaller +1",
+    body="Souv. Cuirass +1",
     hands="Macabre Gaunt. +1",
-    legs={ name="Carmine Cuisses +1", augments={'HP+80','STR+12','INT+12',}},
+    legs="Carmine Cuisses +1", 
     feet="Odyssean Greaves",
     neck="Moonbeam Necklace",
     waist={ name="Plat. Mog. Belt", priority = 1000},
@@ -287,49 +294,17 @@ function get_sets()
     back={ name="Rudianos's Mantle", augments={'HP+60','Eva.+20 /Mag. Eva.+20','"Cure" potency +10%','Spell interruption rate down-10%',}},
 }
 
-	sets.ma['Enhancing Magic'] = {
-    ammo="Staunch Tathlum +1",
-    head={ name="Souv. Schaller +1", augments={'HP+105','Enmity+9','Potency of "Cure" effect received +15%',}},
-    body="Chev. Cuirass +3",
-    hands="Chev. Gauntlets +3",
-    legs={ name="Carmine Cuisses +1", augments={'HP+80','STR+12','INT+12',}},
-    feet={ name="Odyssean Greaves", augments={'Mag. Acc.+8','Phys. dmg. taken -4%','DEX+10','"Mag.Atk.Bns."+11',}},
-    neck="Moonbeam Necklace",
-    waist={ name="Plat. Mog. Belt", priority = 1000},
-    left_ear="Alabaster Earring",
-    right_ear="Mimir Earring",
-    right_ring="Murky Ring",
-    left_ring="Gelatinous Ring +1",
-    back={ name="Rudianos's Mantle", augments={'HP+60','Eva.+20 /Mag. Eva.+20','"Cure" potency +10%','Spell interruption rate down-10%',}},
-}
-
-	sets.ma['Blue Magic'] = {
-    ammo="Staunch Tathlum +1",
-    head={ name="Souv. Schaller +1", augments={'HP+105','Enmity+9','Potency of "Cure" effect received +15%',}},
-    body="Chev. Cuirass +3",
-    hands="Chev. Gauntlets +3",
-    legs={ name="Carmine Cuisses +1", augments={'HP+80','STR+12','INT+12',}},
-    feet={ name="Odyssean Greaves", augments={'Mag. Acc.+8','Phys. dmg. taken -4%','DEX+10','"Mag.Atk.Bns."+11',}},
-    neck="Moonbeam Necklace",
-    waist={ name="Plat. Mog. Belt", priority = 1000},
-    left_ear="Alabaster Earring",
-    right_ear={ name="Chev. Earring +1", augments={'System: 1 ID: 1676 Val: 0','Accuracy+15','Mag. Acc.+15','Damage taken-5%',}},
-    right_ring="Murky Ring",
-    left_ring="Gelatinous Ring +1",
-    back={ name="Rudianos's Mantle", augments={'HP+60','Eva.+20 /Mag. Eva.+20','"Cure" potency +10%','Spell interruption rate down-10%',}},
-}
-
 	sets.ma['Phalanx'] = {
     main="Sakpata's sword",
     sub="Priwen",
     ammo="Staunch Tathlum +1",
-    head={ name="Souv. Schaller +1", augments={'HP+105','Enmity+9','Potency of "Cure" effect received +15%',}},
+    head="Souv. Schaller +1",
     body="Chev. Cuirass +3",
-    hands={ name="Souv. Handsch. +1", augments={'HP+105','Enmity+9','Potency of "Cure" effect received +15%',}},
+    hands="Souv. Handsch. +1", 
     legs="Sakpata's Cuisses",
-    feet={ name="Odyssean Greaves", augments={'Mag. Acc.+8','Phys. dmg. taken -4%','DEX+10','"Mag.Atk.Bns."+11',}},
+    feet="Odyssean Greaves", 
     neck="Moonbeam Necklace",
-    waist="Audumbla Sash",
+    waist={ name="Plat. Mog. Belt", priority = 1000},
     left_ear="Knightly Earring",
     right_ear="Mimir Earring",
     right_ring="Murky Ring",
@@ -425,20 +400,25 @@ function midcast(spell)
 	if sets.ma[spell.english] then 
 		equip(sets.ma[spell.english]) 
 	end
--- Weapon Skill
-	if spell.type == 'WeaponSkill' and player.tp >= 1000 then 
-		equip(sets.ws.standard) 
+end
+
+
+---
+--- GEAR EQUIP HELPER
+---
+
+function equip_gear()
+	if player.status == 'Engaged' then
+		equip(sets.tp[TP_Set_Names[TP_Index]])
+	elseif areas.towns:contains(world.area) then 
+		equip(sets.idle.town) 
+	else
+		equip(sets.idle.dt) 
 	end
-	if sets.ws[spell.english] and player.tp >= 1000 then 
-		equip(sets.ws[spell.english]) 	
-	end	
--- Job Ability
-	if sets.ja[spell.type] then 
-		equip(sets.ja[spell.type]) 
+
+	if sets.wep and sets.wep[WEP_Set_Names[WEP_Index]] then
+		equip(sets.wep[WEP_Set_Names[WEP_Index]])
 	end
-	if sets.ja[spell.english] then 
-		equip(sets.ja[spell.english]) 
-	end	
 end
 
 
@@ -447,46 +427,21 @@ end
 ---
 
 function aftercast(spell)
-
-	if player.status == 'Engaged' then 
-        equip(sets.tp[TP_Set_Names[TP_Index]]) 
-	elseif areas.towns:contains(world.area) then 
-		equip(sets.idle.town) 
-	else
-		equip(sets.idle.dt) 
-	end
-	
-    if sets.wep and sets.wep[WEP_Set_Names[WEP_Index]] then
-        equip(sets.wep[WEP_Set_Names[WEP_Index]])
-	end
-
+	equip_gear()
 end
 
 
 ---
---- Status change
+--- STATUS CHANGE
 ---
 
 function status_change(new, old)
-
--- Status changes
-	if new == 'Engaged' then 
-        equip(sets.tp[TP_Set_Names[TP_Index]]) 
-	elseif areas.towns:contains(world.area) then 
-		equip(sets.idle.town) 
-	else
-		equip(sets.idle.dt) 
-	end
-	
-    if sets.wep and sets.wep[WEP_Set_Names[WEP_Index]] then
-        equip(sets.wep[WEP_Set_Names[WEP_Index]])
-	end
-	
+	equip_gear()
 end
 
 
 ---
---- cycle for TP and WEAPON set modes + Bar modes
+--- cycle for TP and WEAPON set modes
 ---
 
 function self_command(command)
@@ -494,38 +449,22 @@ function self_command(command)
         TP_Index = TP_Index +1 
         if TP_Index > #TP_Set_Names then TP_Index = 1 end 
         send_command('@input /echo ----- Engaged Set changed to -----> '..TP_Set_Names[TP_Index])
-        equip(sets.tp[TP_Set_Names[TP_Index]]) 
+        equip_gear()
     elseif command == 'cyclewep' then 
 		equip({sub = "empty"}) 
         WEP_Index = WEP_Index +1 
         if WEP_Index > #WEP_Set_Names then WEP_Index = 1 end 
         send_command('@input /echo ----- Weapon Set changed to -----> '..WEP_Set_Names[WEP_Index])
-        equip(sets.wep[WEP_Set_Names[WEP_Index]]) 
+        equip_gear()
     end
 end
 
 
---------------------------------------------
----- (Must stay at the absolute bottom) ----
---------------------------------------------
-
 -- Isolated Event Handler
 -- This handles the zone change safely without nesting bugs or scope crashes
 function handle_zone_gear_swap(new_zone_id, old_zone_id)
-    -- Safety validation gate: prevents indexing nil 'areas' values
     if areas and areas.towns and player then
-        if player.status == 'Engaged' then 
-            equip(sets.tp[TP_Set_Names[TP_Index]]) 
-        elseif areas.towns:contains(world.area) then 
-            equip(sets.idle.town) 
-        else
-            equip(sets.idle.dt) 
-        end
-        
-        -- Confirms weapon selections update through transitions safely
-        if sets.wep and sets.wep[WEP_Set_Names[WEP_Index]] then
-            equip(sets.wep[WEP_Set_Names[WEP_Index]])
-        end
+        equip_gear()
     end
 end
 

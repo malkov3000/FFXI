@@ -222,7 +222,6 @@ function get_sets()
 }
 
 	sets.ja['Provoke'] = sets.ja.TH
-	
 	sets.ja['Jump'] = sets.ja.TH
 	
 	
@@ -557,6 +556,7 @@ end
 ---
 --- GEAR EQUIP HELPER
 ---
+
 function equip_gear()
 	if player.status == 'Engaged' then
 		if WEP_Set_Names[WEP_Index] == 'Tizona' and buffactive['Aftermath: Lv.3'] and TP_Set_Names[TP_Index] ~= 'DT' then
@@ -575,23 +575,29 @@ function equip_gear()
 	end
 end
 
+
 ---
 --- AFTERCAST
 ---
+
 function aftercast(spell)
 	equip_gear()
 end
 
+
 ---
 --- STATUS CHANGE
 ---
+
 function status_change(new, old)
 	equip_gear()
 end
 
+
 ---
 --- BUFF CHANGE
 ---
+
 function buff_change(name, gain)
 	if name == 'Aftermath: Lv.3' and player.status == 'Engaged' then
 		equip_gear()
@@ -626,10 +632,6 @@ function self_command(command)
     end
 end
 
-
---------------------------------------------
----- (Must stay at the absolute bottom) ----
---------------------------------------------
 
 -- Isolated Event Handler
 -- This handles the zone change safely without nesting bugs or scope crashes
