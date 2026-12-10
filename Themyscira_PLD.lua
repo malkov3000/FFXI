@@ -48,7 +48,8 @@ function get_sets()
     left_ear={ name="Etiolation Earring", priority = 50},
     right_ring="Shneddick Ring",
     left_ring={ name="Gelatinous Ring +1", priority = 100},
-    back={ name="Rudianos's Mantle", augments={'HP+60','Eva.+20 /Mag. Eva.+20','Mag. Evasion+10','Enmity+10','Occ. inc. resist. to stat. ailments+10',}},
+    back={ name="Rudianos's Mantle", 
+	augments={'HP+60','Eva.+20 /Mag. Eva.+20','Mag. Evasion+10','Enmity+10','Occ. inc. resist. to stat. ailments+10',}},
 }
 
 	sets.idle.dt = sets.idle.town
@@ -138,6 +139,28 @@ function get_sets()
 }
 	
 
+----------------------- ENMITY SETS --------------------
+
+	sets.hate = {} 
+	
+	sets.hate.high = {
+    ammo="Sapience orb",
+    head="Souv. Schaller +1", 
+    body="Souv. Cuirass +1", 
+    hands="Souv. Handsch. +1", 
+    legs="Rev. Breeches +3",
+    feet="Chev. Sabatons +3",
+    neck={ name="Unmoving Collar +1", priority = 200},
+    waist={ name="Plat. Mog. Belt", priority = 1000},
+    right_ear="Alabaster Earring",
+    left_ear="Etiolation Earring",
+    right_ring="Apeile Ring +1",
+    left_ring="Gelatinous Ring +1",
+    back={ name="Rudianos's Mantle", 
+	augments={'HP+60','Eva.+20 /Mag. Eva.+20','Mag. Evasion+10','Enmity+10','Occ. inc. resist. to stat. ailments+10',}},
+}
+
+
 ----------------------- WS SETS ------------------------
 	
 	sets.ws = {} 
@@ -152,36 +175,30 @@ function get_sets()
     neck="Rep. Plat. Medal",
     waist="Sailfi Belt +1",
     left_ear="Moonshade Earring",
-    right_ear="Ishvara Earring",
+    right_ear="Alabaster Earring",
     right_ring="Epaminondas's Ring",
     left_ring="Cornelia's Ring",
     back="Alabaster mantle",
-	}  
-
-	--sets.ws['x'] = {}  
+	}   
 	
-	
------------------------ ENMITY SETS --------------------
-
-	sets.hate = {} 
-	
-	sets.hate.high = {
-    ammo="Sapience orb",
-    head={ name="Souv. Schaller +1", augments={'HP+105','Enmity+9','Potency of "Cure" effect received +15%',}},
-    body={ name="Souv. Cuirass +1", augments={'HP+105','Enmity+9','Potency of "Cure" effect received +15%',}},
-    hands={ name="Souv. Handsch. +1", augments={'HP+105','Enmity+9','Potency of "Cure" effect received +15%',}},
-    legs="Rev. Breeches +3",
-    feet="Chev. Sabatons +3",
-    neck={ name="Unmoving Collar +1", priority = 200},
-    waist={ name="Plat. Mog. Belt", priority = 1000},
+	sets.ws['Chant du Cygne'] = {
+    ammo="Coiste Bodhar",
+    head="Blistering Sallet +1",
+    body="Sakpata's Plate",
+    hands="Sakpata's Gauntlets",
+    legs="Sakpata's Cuisses",
+    feet="Sakpata's Leggings",
+    neck="Light Gorget",
+    waist="Light Belt",
+    left_ear="Mache Earring +1",
     right_ear="Alabaster Earring",
-    left_ear="Etiolation Earring",
-    right_ring="Apeile Ring +1",
-    left_ring="Gelatinous Ring +1",
-    back={ name="Rudianos's Mantle", augments={'HP+60','Eva.+20 /Mag. Eva.+20','Mag. Evasion+10','Enmity+10','Occ. inc. resist. to stat. ailments+10',}},
+    left_ring="Cornelia's Ring",
+    right_ring="Murky Ring",
+    back="Null Shawl",
 }
-	
-	
+
+	sets.ws['Atonement'] = sets.hate.high 
+
 ------------------- JOB ABILITY SETS -------------------
 
 	sets.ja = {} 
@@ -194,36 +211,11 @@ function get_sets()
 	sets.ja['Palisade'] = sets.hate.high
 	sets.ja['Invincible'] = sets.hate.high
 	sets.ja['Cover'] = sets.hate.high
-	
-	sets.ja['Rampart'] = set_combine(sets.hate.high, 
-{
-    head="Cab. Coronet +1",
-}
-)  
-	
-	sets.ja['Divine Emblem'] = set_combine(sets.hate.high, 
-{
-    feet="Chev. Sabatons +3",
-}
-)  
-	
-	sets.ja['Sentinel'] = set_combine(sets.hate.high, 
-{
-    feet="Cab. Leggings +2",
-}
-)  
-	
-	sets.ja['Shield Bash'] = set_combine(sets.hate.high, 
-{
-    hands="Cab. Gauntlets +2",
-}
-)  
-	
-	sets.ja['Holy Circle'] = set_combine(sets.hate.high, 
-{
-    feet="Rev. Leggings +4",
-}
-)  
+	sets.ja['Rampart'] = set_combine(sets.hate.high, {head="Cab. Coronet +1",})  
+	sets.ja['Divine Emblem'] = set_combine(sets.hate.high, {feet="Chev. Sabatons +3",})  
+	sets.ja['Sentinel'] = set_combine(sets.hate.high, {feet="Cab. Leggings +2",})  
+	sets.ja['Shield Bash'] = set_combine(sets.hate.high, {hands="Cab. Gauntlets +2",})  
+	sets.ja['Holy Circle'] = set_combine(sets.hate.high, {feet="Rev. Leggings +4",})  
 
 
 --------------------- FASTCAST SETS --------------------
@@ -231,26 +223,22 @@ function get_sets()
 	sets.fc = {} 
 
 	sets.fc.standard = {
-    ammo="Sapience orb", --2%
-    head={ name="Carmine Mask +1", augments={'Accuracy+20','Mag. Acc.+12','"Fast Cast"+4',}}, --14%
-    body="Rev. Surcoat +3",  --10%
-    hands="Odyssean gauntlets", --5%
-    legs="Enif Cosciales", --8%
-    feet="Chev. Sabatons +3", --13%
-    neck="Voltsurge torque", --4%
+    ammo="Sapience orb", 
+    head="Carmine Mask +1", 
+    body={ name="Rev. Surcoat +3", priority = 250}, 
+    hands="Odyssean gauntlets", 
+    legs="Enif Cosciales", 
+    feet="Chev. Sabatons +3", 
+    neck="Voltsurge torque", 
     waist={ name="Plat. Mog. Belt", priority = 1000},
     right_ear="Alabaster Earring",
-    left_ear="Loquac. Earring", --2%
-    right_ring="Kishar Ring", --4%
+    left_ear="Loquac. Earring", 
+    right_ring="Kishar Ring", 
     left_ring="Gelatinous Ring +1",
-    back={ name="Rudianos's Mantle", augments={'"Fast Cast"+10',}}, --10%
+    back={ name="Rudianos's Mantle", augments={'"Fast Cast"+10',}}, 
 }
 	
-	sets.fc['Healing Magic'] = set_combine(sets.fc.standard, 
-{
-    left_ear="Nourish. Earring +1",
-}
-) 
+	sets.fc['Healing Magic'] = set_combine(sets.fc.standard, {left_ear="Nourish. Earring +1",}) 
 
 
 --------------------- MAGIC SETS -----------------------
@@ -270,10 +258,10 @@ function get_sets()
     right_ear="Alabaster Earring",
     left_ring="Apeile Ring +1", 
     right_ring="Murky Ring", 
-    back={ name="Rudianos's Mantle", augments={'HP+60','Eva.+20 /Mag. Eva.+20','Enmity+10','Spell interruption rate down-10%',}},
+    back={ name="Rudianos's Mantle", 
+	augments={'HP+60','Eva.+20 /Mag. Eva.+20','Enmity+10','Spell interruption rate down-10%',}},
 }
 
-	--Uses: Windower>res>spells AND Windower>res>skills
 	sets.ma['Divine Magic'] = sets.ma.SIRD
 	sets.ma['Enhancing Magic'] = sets.ma.SIRD
 	sets.ma['Blue Magic'] = sets.ma.SIRD
@@ -288,10 +276,11 @@ function get_sets()
     neck="Moonbeam Necklace",
     waist={ name="Plat. Mog. Belt", priority = 1000},
     left_ear="Knightly Earring",
-    right_ear={ name="Chev. Earring +1", augments={'System: 1 ID: 1676 Val: 0','Accuracy+15','Mag. Acc.+15','Damage taken-5%',}},
+    right_ear="Chev. Earring +1", 
     right_ring="Murky Ring",
     left_ring="Gelatinous Ring +1",
-    back={ name="Rudianos's Mantle", augments={'HP+60','Eva.+20 /Mag. Eva.+20','"Cure" potency +10%','Spell interruption rate down-10%',}},
+    back={ name="Rudianos's Mantle", 
+	augments={'HP+60','Eva.+20 /Mag. Eva.+20','"Cure" potency +10%','Spell interruption rate down-10%',}},
 }
 
 	sets.ma['Phalanx'] = {
@@ -309,7 +298,8 @@ function get_sets()
     right_ear="Mimir Earring",
     right_ring="Murky Ring",
     left_ring="Stikini ring",
-    back={ name="Rudianos's Mantle", augments={'HP+60','Eva.+20 /Mag. Eva.+20','"Cure" potency +10%','Spell interruption rate down-10%',}},
+    back={ name="Rudianos's Mantle", 
+	augments={'HP+60','Eva.+20 /Mag. Eva.+20','Enmity+10','Spell interruption rate down-10%',}},
 }
 
 end
