@@ -91,7 +91,6 @@ function get_sets()
     sub="Potent grip",
 }	
 
-
 	
 ----------------------- TP SETS ------------------------
 
@@ -198,6 +197,7 @@ function get_sets()
 }
 
 	sets.ws['Atonement'] = sets.hate.high 
+
 
 ------------------- JOB ABILITY SETS -------------------
 
@@ -324,11 +324,13 @@ areas.towns = S{
     "Port San d'Oria",
     "Northern San d'Oria",
     "Southern San d'Oria",
+    "Chateau d'Oraguille",
     "Port Bastok",
     "Bastok Markets",
     "Bastok Mines",
     "Metalworks",
     "Aht Urhgan Whitegate",
+    "The Colosseum",
     "Tavnazian Safehold",
     "Nashmau",
     "Selbina",
@@ -336,23 +338,24 @@ areas.towns = S{
     "Norg",
     "Eastern Adoulin",
     "Western Adoulin",
+    "Celennia Memorial Library",
+    "Leafallia",
+    "Silver Knife",
+    "Mog Garden",
+    "Feretory",
     "Kazham",
     "Rabao",
     "Chocobo Circuit",
+    "Southern San d'Oria [S]",
+    "Bastok Markets [S]",
+    "Windurst Waters [S]",
 }
-
-
-----------------
----- SCRIPT ----
-----------------
 
 
 ---
 --- PRECAST
 ---
-
 function precast(spell)
-
 -- Magic
 	if spell.action_type == 'Magic' then 
 		equip(sets.fc.standard) 
@@ -376,13 +379,10 @@ function precast(spell)
 	end
 end
 
-
 ---
 --- MIDCAST
 ---
-
 function midcast(spell)
-
 -- Magic
 	if sets.ma[spell.skill] then 
 		equip(sets.ma[spell.skill]) 
@@ -392,11 +392,9 @@ function midcast(spell)
 	end
 end
 
-
 ---
 --- GEAR EQUIP HELPER
 ---
-
 function equip_gear()
 	if player.status == 'Engaged' then
 		equip(sets.tp[TP_Set_Names[TP_Index]])
@@ -405,35 +403,28 @@ function equip_gear()
 	else
 		equip(sets.idle.dt) 
 	end
-
 	if sets.wep and sets.wep[WEP_Set_Names[WEP_Index]] then
 		equip(sets.wep[WEP_Set_Names[WEP_Index]])
 	end
 end
 
-
 ---
 --- AFTERCAST
 ---
-
 function aftercast(spell)
 	equip_gear()
 end
 
-
 ---
 --- STATUS CHANGE
 ---
-
 function status_change(new, old)
 	equip_gear()
 end
 
-
 ---
 --- cycle for TP and WEAPON set modes
 ---
-
 function self_command(command)
     if command == 'cycletp' then 
         TP_Index = TP_Index +1 
@@ -450,23 +441,23 @@ function self_command(command)
 end
 
 
--- Isolated Event Handler
--- This handles the zone change safely without nesting bugs or scope crashes
+--
+-- Zone Event Handler
+--
 function handle_zone_gear_swap(new_zone_id, old_zone_id)
     if areas and areas.towns and player then
         equip_gear()
     end
 end
 
--- Registers the zone change hook cleanly after all functions are fully loaded
+-- Register the zone change hook cleanly after all functions are fully loaded
 my_zone_event = windower.register_event('zone change', handle_zone_gear_swap)
 
--- Safely cleans up the background listener when changing jobs or reloading
+-- Safely clean up the background listener when changing jobs or reloading
 function file_unload()
     if my_zone_event then
         windower.unregister_event(my_zone_event)
         my_zone_event = nil
-        -- THIS LINE CONFIRMS THE UNLOAD HAPPENED:
         windower.add_to_chat(121, '--- Gearswap cleanup successful! ---')
     end
 end 
