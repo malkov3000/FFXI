@@ -17,7 +17,7 @@ end
 
 ------------------------------------MACRO BOOK-----------------------------------------
 send_command('input /macro book 3') -- Update # to desired starting macro book!
-send_command('wait 4; input /macro set 2') -- Update # to desired starting macro set!
+send_command('wait 4; input /macro set 1') -- Update # to desired starting macro set!
 
 -------------------------------------NO HELP ON----------------------------------------
 send_command('input /blockhelp on') -- Prevents calling for help!
@@ -43,16 +43,15 @@ function get_sets()
 
 	-- DT set here
 	sets.idle.dt = {
-	sub="Genmei shield",
-	ammo="Staunch tathlum",
-    head="Fili Calot +2",
+	range={ name="Linos", augments={'DEF+8','Phys. dmg. taken -2%','STR+5 DEX+5',}},
+    head="Fili calot +2",
     body="Fili hongreline +2",
-    hands="Fili Manchettes +2",
-    legs="Fili Rhingrave +2",
+    hands="Fili manchettes +2",
+    legs="Fili rhingrave +2",
     feet="Fili Cothurnes +2",
     neck="Sanctity necklace",
     waist="Null belt",
-    left_ear="Alabaster Earring",
+    left_ear="Alabaster earring",
     right_ear="Dominance Earring",
     left_ring="Murky Ring",
     right_ring="Shneddick Ring",
@@ -79,7 +78,7 @@ function get_sets()
 	-- New modes can be added here!
 	-- Make sure to also create a WEP set for it below!
 	-- You can remove sets from this list too!
-	WEP_Set_Names = {"NeagShield","NeagTP","NeagAcc","TwashTP","TwashAcc","Tauret",}
+	WEP_Set_Names = {"NeagShield","NeagTP","NeagAcc","Carnshield","CarnTP","CarnKali", "CarnGleti","TwashTP","TwashAcc","Tauret", "Mpu",}
 	
 	-- Weapon sets go below! Here are samples!
 	
@@ -87,12 +86,12 @@ function get_sets()
 	sets.wep.NeagShield = {
 	main="Naegling",
     sub="Genmei shield",}	
-	WSLIST.NeagTP = {"Circle Blade","Burning Blade","Flat Blade","Savage Blade"}
+	WSLIST.NeagShield = {"Circle Blade","Burning Blade","Flat Blade","Savage Blade"}
 	
 	--Neagling with 1000TP bonus
 	sets.wep.NeagTP = {
 	main="Naegling",
-    sub="Fusetto +2",}	
+    sub="Centovente",}	
 	WSLIST.NeagTP = {"Circle Blade","Burning Blade","Flat Blade","Savage Blade"}  
 
 	--Neagling with ACC dagger
@@ -100,11 +99,37 @@ function get_sets()
 	main="Naegling",
     sub="Gleti's knife",}
 	WSLIST.NeagAcc = {"Circle Blade","Burning Blade","Flat Blade","Savage Blade"}
+	
+	-------------------------------------------------------------------------------------------------------------------------------------------------------------
+	--Carn with shield
+	sets.wep.Carnshield = {
+	main="Carnwenhan",
+    sub="Genmei shield",}
+	WSLIST.Carnshield = {"Aeolian Edge","Evisceration","Mordant Rime","Rudra's Storm"}
+	
+	--Carn with 1000TP bonus
+	sets.wep.CarnTP = {
+	main="Carnwenhan",
+    sub="Centovente",}
+	WSLIST.CarnTP = {"Aeolian Edge","Evisceration","Mordant Rime","Rudra's Storm"}
+	
+	--Carn with Kali
+	sets.wep.CarnKali = {
+	main="Carnwenhan",
+    sub={ name="Kali", augments={'Mag. Acc.+15','String instrument skill +10','Wind instrument skill +10',}},}
+	WSLIST.CarnKali = {"Aeolian Edge","Evisceration","Mordant Rime","Rudra's Storm"}
 
+	--Carn with Gleti
+	sets.wep.Gleti = {
+	main="Carnwenhan",
+    sub="Gleti's knife",}
+	WSLIST.CarnGleti = {"Aeolian Edge","Evisceration","Mordant Rime","Rudra's Storm"}
+
+    -------------------------------------------------------------------------------------------------------------------------------------------------------------
 	--Twash with 1000TP bonus
 	sets.wep.TwashTP = {
 	main="Twashtar",
-    sub="Fusetto +2",}
+    sub="Centovente",}
 	WSLIST.TwashTP = {"Aeolian Edge","Evisceration","Mordant Rime","Rudra's Storm"}
 	
 	--Twash with ACC dagger
@@ -113,11 +138,19 @@ function get_sets()
     sub="Gleti's knife",}
 	WSLIST.TwashAcc = {"Aeolian Edge","Evisceration","Mordant Rime","Rudra's Storm"}
 	
+	---------------------------------------------------------------------------------------------------------------------------------------------------------------
 	--Tauret
 	sets.wep.Tauret = {
 	main="Tauret",
     sub="Gleti's knife",}
 	WSLIST.Tauret = {"Aeolian Edge","Evisceration","Mordant Rime","Rudra's Storm"}
+	
+	---------------------------------------------------------------------------------------------------------------------------------------------------------------
+	--Wakeup
+	sets.wep.Mpu = {
+	main="Mpu Gandring",
+    sub="Centovente",}
+	WSLIST.Mpu = {"Aeolian Edge","Evisceration","Mordant Rime","Rudra's Storm"}
 
 
 	
@@ -137,41 +170,41 @@ function get_sets()
 	
 	-- TP sets go below! Here are samples!
 	
+		--Multi-Hit, Store TP, Attack Speed
+	sets.tp.TP = {
+    range={ name="Linos", augments={'Accuracy+15','"Dbl.Atk."+2','Quadruple Attack +3',}},
+    head="Revelation masque",
+    body="Revelation platemail",
+    hands="Bunzi's gloves",
+    legs="Revelation brais",
+    feet="Revelation sabatons",
+    neck="Bard's Charm +1",
+    waist="Null Belt",
+    left_ear="Brutal Earring",
+    right_ear="Mache Earring",
+    left_ring="Chirich Ring +1",
+    right_ring="Ilabrat Ring",
+    back="Null Shawl",}
+	
 	--Damage Taken Reduction
 	sets.tp.DT = {
-	ammo="Aurgelmir orb", 
+	range={ name="Linos", augments={'Accuracy+15','"Dbl.Atk."+2','Quadruple Attack +3',}}, 
 	head="Fili Calot +2",
-    body="Inyanga Jubbah +2",
+    body="Fili hongreline +2",
     hands="Fili Manchettes +2",
     legs="Fili Rhingrave +2",
     feet="Fili Cothurnes +2",
-    neck="Sanctity necklace",
+    neck="Bard charm +1",
     waist="Null belt",
     left_ear="Alabaster Earring",
-    right_ear="Dominance Earring",
-    left_ring="Murky Ring",
-    right_ring="Shneddick Ring",
-    back={ name="Intarabus's Cape", augments={'CHR+20','Mag. Acc+20 /Mag. Dmg.+20','Mag. Acc.+10','"Fast Cast"+10','Damage taken-5%',}},}	
+    right_ear="Fili earring +1",
+    left_ring="Murky ring",
+    right_ring="Chirich ring +1",
+    back="Null Shawl",}	
 
-	--Multi-Hit, Store TP, Attack Speed
-	sets.tp.TP = {
-	ammo="Aurgelmir orb", 
-	head="Fili Calot +2",
-    body="Inyanga Jubbah +2",
-    hands="Fili Manchettes +2",
-    legs="Fili Rhingrave +2",
-    feet="Fili Cothurnes +2",
-    neck="Bard's charm +1",
-    waist="Sailfi belt +1",
-    left_ear="Dedition earring",
-    right_ear="Brutal earring",
-    left_ring="Chirich ring +1",
-    right_ring="Ilabrat ring",			
-    back="Null belt",}
-	
 	--Max DT+MEVA ----------careful, may lose a lot of HP on switch due to Nyame-- have to check!!!---
 	sets.tp.MaxDT = {
-	ammo="Staunch tathlum",
+	range={ name="Linos", augments={'DEF+8','Phys. dmg. taken -2%','STR+5 DEX+5',}},
     head="Nyame helm",
     body="Nyame mail",
     hands="Nyame gauntlets",
@@ -211,9 +244,9 @@ function get_sets()
 
 	-- WS set here
 	sets.ws.standard = {
-	ammo="Oshasha's treatise",  
+	range={ name="Linos", augments={'Accuracy+11 Attack+11','Sklchn.dmg.+2%','STR+6 DEX+6',}},  
 	head="Nyame helm",
-    body="bihu justaucorps +2",
+    body="bihu justaucorps +3",
     hands="Nyame gauntlets",
     legs="Nyame flanchard",
     feet="Nyame sollerets",
@@ -226,9 +259,9 @@ function get_sets()
     back="Null shawl",}  
 	
 	sets.ws['Savage blade'] = {
-	ammo="Oshasha's treatise",
-	head="Nyame helm",
-    body="bihu justaucorps +2",
+	range={ name="Linos", augments={'Accuracy+11 Attack+11','Sklchn.dmg.+2%','STR+6 DEX+6',}},
+	head="Blistering sallet +1",
+    body="bihu justaucorps +3",
     hands="Nyame gauntlets",
     legs="Nyame flanchard",
     feet="Nyame sollerets",
@@ -237,18 +270,18 @@ function get_sets()
     left_ear="Alabaster Earring",
     right_ear="Moonshade earring",
     left_ring="Cornelia's ring",
-    right_ring="Ilabrat ring",			
+    right_ring="Ifrit ring",			
     back="Null shawl",}
 
 	sets.ws['Evisceration'] = { 
-	ammo="Oshasha's treatise",
+	range={ name="Linos", augments={'Accuracy+11 Attack+11','Sklchn.dmg.+2%','STR+6 DEX+6',}},
     head="Nyame helm",
-    body="bihu justaucorps +2",
+    body="bihu justaucorps +3",
     hands="Nyame gauntlets",
     legs="Nyame flanchard",
     feet="Nyame sollerets",
     neck="Bard's charm +1",
-    waist="light belt",
+    waist="Fotia belt",
     left_ear="Alabaster Earring",
     right_ear="Moonshade earring",
     left_ring="Cornelia's ring",
@@ -256,14 +289,14 @@ function get_sets()
     back="Null shawl",}
 	
 	sets.ws["Rudra's storm"] = {
-	ammo="Oshasha's treatise",
+	range={ name="Linos", augments={'Accuracy+11 Attack+11','Sklchn.dmg.+2%','STR+6 DEX+6',}},
     head="Nyame helm",
-    body="bihu justaucorps +2",
+    body="bihu justaucorps +3",
     hands="Nyame gauntlets",
     legs="Nyame flanchard",
     feet="Nyame sollerets",
     neck="Bard's charm +1",
-    waist="light belt",
+    waist="Fotia belt",
     left_ear="Alabaster Earring",
     right_ear="Moonshade earring",
     left_ring="Cornelia's ring",
@@ -291,7 +324,7 @@ function get_sets()
 
 	sets.ja['Soul Voice'] = {legs="Bihu Cannions +2"}
 	sets.ja['Nightingale'] = {feet="Bihu Slippers +2"}
-	sets.ja['Troubadour'] = {body="Bihu jstcorps. +2"}
+	sets.ja['Troubadour'] = {body="Bihu jstcorps. +3"}
 
 
 	
@@ -303,8 +336,8 @@ function get_sets()
 
 	-- FC set here (this is a catch all for any spell type you don't have a dedicated FC set for i.e. ninjutsu or cures or whatever)
 	sets.fc.standard = {
-    main={ name="Kali", augments={'Mag. Acc.+15','String instrument skill +10','Wind instrument skill +10',}},
-    sub={ name="Kali", augments={'MP+60','Mag. Acc.+20','"Refresh"+1',}},
+    main="Carnwenhan",
+    sub={ name="Kali", augments={'Mag. Acc.+15','String instrument skill +10','Wind instrument skill +10',}},
 	ammo="Impatiens",
     body="Inyanga Jubbah +2",
     hands="Gende. Gages +1",
@@ -313,7 +346,7 @@ function get_sets()
     waist="Embla Sash",
     right_ear="Loquac. Earring",
     left_ring="Prolix Ring",
-    right_ring="Naji's Loop",
+    right_ring="Kishar ring",
     back={ name="Intarabus's Cape", augments={'CHR+20','Mag. Acc+20 /Mag. Dmg.+20','Mag. Acc.+10','"Fast Cast"+10','Damage taken-5%',}},
 }
 	
@@ -331,7 +364,7 @@ function get_sets()
     left_ear="Aoidos' Earring",
     right_ear="Loquac. Earring",
     left_ring="Prolix Ring",
-    right_ring="Naji's Loop",
+    right_ring="Kishar ring",
     back={ name="Intarabus's Cape", augments={'CHR+20','Mag. Acc+20 /Mag. Dmg.+20','Mag. Acc.+10','"Fast Cast"+10','Damage taken-5%',}},
 }
 
@@ -352,7 +385,7 @@ function get_sets()
     left_ear="Aoidos' Earring",
     right_ear="Loquac. Earring",
     left_ring="Prolix Ring",
-    right_ring="Naji's Loop",
+    right_ring="Kishar ring",
     back={ name="Intarabus's Cape", augments={'CHR+20','Mag. Acc+20 /Mag. Dmg.+20','Mag. Acc.+10','"Fast Cast"+10','Damage taken-5%',}},
 })  
 	
@@ -370,7 +403,7 @@ function get_sets()
     left_ear="Aoidos' Earring",
     right_ear="Loquac. Earring",
     left_ring="Prolix Ring",
-    right_ring="Naji's Loop",
+    right_ring="Kishar ring",
     back={ name="Intarabus's Cape", augments={'CHR+20','Mag. Acc+20 /Mag. Dmg.+20','Mag. Acc.+10','"Fast Cast"+10','Damage taken-5%',}},
 })
 	
@@ -410,8 +443,7 @@ function get_sets()
     right_ear="Calamitous Earring",
     left_ring="Prolix Ring",
     right_ring="Naji's Loop",
-    back="Aurist's cape +1",
-	}
+    back="Aurist's cape +1",}
 	
 	sets.ma['Enhancing Magic'] = {
 	main="Daybreak",
@@ -425,8 +457,9 @@ function get_sets()
     left_ear="Gifted Earring",
     right_ear="Loquac. Earring",
     left_ring="Prolix Ring",
-    right_ring="Inyanga Ring",
+    right_ring="Kishar ring",
     back={ name="Intarabus's Cape", augments={'CHR+20','Mag. Acc+20 /Mag. Dmg.+20','Mag. Acc.+10','"Fast Cast"+10','Damage taken-5%',}},}
+	
 	
 	--sets.ma['Enfeebling Magic'] = {}
 	--sets.ma['Elemental Magic'] = {}
@@ -435,8 +468,8 @@ function get_sets()
 	--sets.ma['Ninjutsu'] = {}
 	
 	sets.ma['Singing'] = {
-    main={ name="Kali", augments={'Mag. Acc.+15','String instrument skill +10','Wind instrument skill +10',}},
-    sub={ name="Kali", augments={'MP+60','Mag. Acc.+20','"Refresh"+1',}},
+    main="Carnwenhan",
+    sub={ name="Kali", augments={'Mag. Acc.+15','String instrument skill +10','Wind instrument skill +10',}},
     ammo = empty,
 	range="Gjallarhorn",
     head="Fili Calot +2",
@@ -453,17 +486,14 @@ function get_sets()
     back={ name="Intarabus's Cape", augments={'CHR+20','Mag. Acc+20 /Mag. Dmg.+20','Mag. Acc.+10','"Fast Cast"+10','Damage taken-5%',}},
 }
 
-
-
 	-- Single Spell examples below!
-
 	
 	sets.ma["Honor March"] = set_combine(sets.ma['Singing'], { range = 'Marsyas'})
 	
 	--Lullaby--
 	sets.ma['Foe lullaby'] = {
-    main={ name="Kali", augments={'Mag. Acc.+15','String instrument skill +10','Wind instrument skill +10',}},
-    sub={ name="Kali", augments={'MP+60','Mag. Acc.+20','"Refresh"+1',}},
+    main="Carnwenhan",
+    sub={ name="Kali", augments={'Mag. Acc.+15','String instrument skill +10','Wind instrument skill +10',}},
 	ammo = empty,
 	range="Gjallarhorn", 
     head="Brioso Roundlet +3",
@@ -482,10 +512,10 @@ function get_sets()
 	sets.ma['Foe Lullaby II'] = sets.ma['Foe Lullaby']
 	
 	sets.ma['Horde Lullaby'] = {
-    main={ name="Kali", augments={'Mag. Acc.+15','String instrument skill +10','Wind instrument skill +10',}},
-    sub={ name="Kali", augments={'MP+60','Mag. Acc.+20','"Refresh"+1',}},
+    main="Carnwenhan",
+    sub={ name="Kali", augments={'Mag. Acc.+15','String instrument skill +10','Wind instrument skill +10',}},
     ammo = empty,
-	range="Blurred Harp +1",
+	range="Daurdabla",
     head="Brioso Roundlet +3",
     body="Fili hongreline +2",
     hands="Brioso Cuffs +3",
@@ -501,8 +531,10 @@ function get_sets()
 	
 	sets.ma['Horde Lullaby II'] = sets.ma['Horde Lullaby']
 	
+	
 	sets.ma['Stoneskin'] = set_combine(sets.ma['Enhancing Magic'], { waist = 'Siegel Sash'})
 	
+	sets.ma['Cursna'] = set_combine(sets.ma['Healing magic'], {neck="Malison medallion", left_ring="Haoma's ring", right_ring="Menelaus's ring",})
 	
 
 	
@@ -528,6 +560,8 @@ function get_sets()
 
 	sets.brd.Minne = sets.brd.buff -- set_combine(sets.brd.buff, {'@???'})
 	
+	sets.brd.Threnody = set_combine(sets.brd.buff, {body='Mousai manteel +1'})
+	
 	sets.brd.scherzo = set_combine(sets.brd.buff, {Feet='Fili Cothurnes +2'})
 	
 	sets.brd.Carol = sets.brd.buff -- set_combine(sets.brd.buff, {'@???'})
@@ -541,7 +575,7 @@ function get_sets()
 	--debuffs
 	sets.brd.debuff = set_combine(sets.ma['Singing'], {
 	sub={ name="Kali", augments={'MP+60','Mag. Acc.+20','"Refresh"+1',}},
-    Main={ name="Kali", augments={'Mag. Acc.+15','String instrument skill +10','Wind instrument skill +10',}},
+    main="Carnwenhan",
     ammo = empty,
 	range="Gjallarhorn", 
     head="Brioso Roundlet +3",
@@ -557,7 +591,6 @@ function get_sets()
     right_ring="Inyanga Ring",
     back={ name="Intarabus's Cape", augments={'CHR+20','Mag. Acc+20 /Mag. Dmg.+20','Mag. Acc.+10','"Fast Cast"+10','Damage taken-5%',}},})	
 	
-	sets.brd.Threnody = sets.brd.debuff--set_combine(sets.brd.debuff, {'@???'})
 		
 	--dummy
 	sets.brd.dummy = set_combine(sets.idle.dt, { ammo = empty, range = 'Daurdabla'})	
@@ -599,6 +632,7 @@ March - 	Victory march, Advancing march, Honor march
 -------------------------
 
 --Do NOT include lullabys or honor march in any of these lists below!  Each song should only be in a single list!
+
 brd_buff = S {"Mage's Ballad", "Mage's Ballad II", "Mage's Ballad III", "Valor Minuet", "Valor Minuet II", "Valor Minuet III", "Valor Minuet IV", "Valor Minuet V", "Sword Madrigal", "Blade Madrigal", "Hunter's Prelude", "Archer's Prelude", "Valor Minuet", "Advancing March", "Victory March",} 
 
 brd_debuff = S {"Foe Requiem", "Foe Requiem I", "Foe Requiem II", "Foe Requiem III", "Foe Requiem IV", "Foe Requiem V", "Foe Requiem VI", "Foe Requiem VII","Knight's Elegy", "Magic Finale", "Battlefield Elegy", "Carnage Elegy", "Maiden's Virelai", "Pine Nocturne",} 
