@@ -44,7 +44,7 @@ function get_sets()
 	-- DT set here
 	sets.idle.dt = {    
 	sub="Utu Grip",
-    ammo="Knobkierrie",
+    ammo="Staunch tathlum",
     head="Nyame helm",
     body="Nyame mail",
     hands="Nyame gauntlets",
@@ -61,7 +61,7 @@ function get_sets()
 	-- Town set here
 	sets.idle.town = {    
 	sub="Utu Grip",
-    ammo="Knobkierrie",
+    ammo="Staunch tathlum",
     head="Nyame helm",
     body="Nyame mail",
     hands="Nyame gauntlets",
@@ -128,11 +128,11 @@ function get_sets()
 	-- New modes can be added here!
 	-- Make sure to also create a TP set for it below!
 	-- You can remove sets from this list too!
-	TP_Set_Names = {"MAXTP","SAFETP","SAFETPACC","DefenseMEVA",}
+	TP_Set_Names = {"MAXTP","SAFETP","SAFETPACC","DefenseMEVA","TH",}
 	
 	-- TP sets go below!
 	
-	--MAX Zanshin TP			STP 83 DEF 35/35 ACC 1318
+	--MAX Zanshin TP			STP 83 DEF 35/35 MEVA 449 ACC 1320
 	sets.tp.MAXTP = { 
 	ammo="Aurgelmir Orb",
     head="Kasuga Kabuto +3",
@@ -140,7 +140,7 @@ function get_sets()
     hands="Tatenashi gote +1",
     legs="Kasuga Haidate +3",
     feet={ name="Ryuo Sune-Ate +1", augments={'HP+65','"Store TP"+5','"Subtle Blow"+8',}},
-    neck={ name="Sam. Nodowa +1", augments={'Path: A',}},
+    neck="Moonlight nodowa",
     waist="Sweordfaetels +1",
     left_ear="Dedition Earring",
     right_ear={ name="Kasuga Earring", augments={'System: 1 ID: 1676 Val: 0','Accuracy+9','Mag. Acc.+9',}},
@@ -148,7 +148,7 @@ function get_sets()
     right_ring="Chirich Ring +1",
     back="Takaha mantle"}
 
-	--Safe TP					STP 73 DEF 60/50 ACC 1352
+	--Safe TP					STP 73 DEF 60/50 MEVA 449 ACC 1354
 	sets.tp.SAFETP = { 
 	ammo="Aurgelmir Orb",
     head="Kasuga Kabuto +3",
@@ -156,7 +156,7 @@ function get_sets()
     hands="Tatenashi gote +1",
     legs="Kasuga Haidate +3",
     feet={ name="Ryuo Sune-Ate +1", augments={'HP+65','"Store TP"+5','"Subtle Blow"+8',}},
-    neck={ name="Sam. Nodowa +1", augments={'Path: A',}},
+    neck={ name="Sam. nodowa +2", augments={'Path: A',}},
     waist="Sweordfaetels +1",
     left_ear="Alabaster earring",
     right_ear={ name="Kasuga Earring", augments={'System: 1 ID: 1676 Val: 0','Accuracy+9','Mag. Acc.+9',}},
@@ -165,7 +165,7 @@ function get_sets()
     back={ name="Smertrios's Mantle", augments={'DEX+20','Accuracy+20 Attack+20','"Store TP"+10','Phys. dmg. taken-10%',}},}
 
 
-	--Safe TP ACC 				STP 66 DEF 50/50  Acc 1468
+	--Safe TP ACC 				STP 66 DEF 50/50 MEVA 583 Acc 1470
 	sets.tp.SAFETPACC = {
 	ammo="Aurgelmir Orb",
     head="Kasuga Kabuto +3",
@@ -173,7 +173,7 @@ function get_sets()
     hands="Wakido kote +4",
     legs="Kasuga Haidate +3",
     feet="Wakido sune-ate +3",
-    neck={ name="Sam. Nodowa +1", augments={'Path: A',}},
+    neck={ name="Sam. nodowa +2", augments={'Path: A',}},
     waist="Null belt",
     left_ear="Alabaster earring",
     right_ear={ name="Kasuga Earring", augments={'System: 1 ID: 1676 Val: 0','Accuracy+9','Mag. Acc.+9',}},
@@ -182,7 +182,7 @@ function get_sets()
     back="Null shawl"}
 
 	
-	--MAX DT+MEVA 				STP 42 DEF 61/61 MEVA 704 ACC 1373
+	--MAX DT+MEVA 				STP 42 DEF 61/61 MEVA 704 ACC 1375
 	sets.tp.DefenseMEVA = {
 	ammo="Aurgelmir Orb",
     head="Nyame helm",
@@ -198,7 +198,7 @@ function get_sets()
     right_ring="Chirich Ring +1",
     back="Null shawl"}	
 
-	--Treasure Hunter
+	--Treasure Hunter			TH2
 	sets.tp.TH = { 
 	ammo="Perfect lucky egg",
 	head="Wh. rarab cap +1",
@@ -206,14 +206,15 @@ function get_sets()
     hands="Wakido Kote +4",
     legs="Kasuga Haidate +3",
     feet={ name="Ryuo Sune-Ate +1", augments={'HP+65','"Store TP"+5','"Subtle Blow"+8',}},
-    neck={ name="Sam. Nodowa +1", augments={'Path: A',}},
+    neck={ name="Sam. nodowa +2", augments={'Path: A',}},
     waist="Sweordfaetels +1",
     left_ear="Dedition Earring",
     right_ear={ name="Kasuga Earring", augments={'System: 1 ID: 1676 Val: 0','Accuracy+9','Mag. Acc.+9',}},
     left_ring="Niqmaddu Ring",
     right_ring="Chirich Ring +1",
-    back={ name="Smertrios's Mantle", augments={'DEX+20','Accuracy+20 Attack+20','"Store TP"+10','Phys. dmg. taken-10%',}},}		
-	
+    back={ name="Smertrios's Mantle", augments={'DEX+20','Accuracy+20 Attack+20','"Store TP"+10','Phys. dmg. taken-10%',}},}
+
+
 
 	
 --------------------- RANGED SETS ----------------------
@@ -240,7 +241,7 @@ function get_sets()
     hands="Kasuga Kote +3",
     legs="Wakido haidate +4",
     feet="Kas. Sune-Ate +2",
-    neck={ name="Sam. Nodowa +1", augments={'Path: A',}},
+    neck={ name="Sam. nodowa +2", augments={'Path: A',}},
     waist="Sailfi Belt +1",
     left_ear="Moonshade Earring",
     right_ear="Thrud Earring",
@@ -249,25 +250,43 @@ function get_sets()
     back={ name="Smertrios's Mantle", augments={'STR+20','Accuracy+20 Attack+20','STR+10','Weapon skill damage +10%','Phys. dmg. taken-10%',}},}
 
 	sets.ws.maxtp = {
-	ammo="Knobkierrie",
-    head="Wakido Kabuto +3",
+    head="Nyame helm",
+    left_ear="Lugra earring +1",} 
+
+	--WS sets (Physical, Hybrid, MACC, FTP)
+
+	sets.ws.phys = {
+    ammo="Knobkierrie",
+    head="Mpaca's cap",
     body="Sakonji domaru +4",
     hands="Kasuga Kote +3",
     legs="Wakido haidate +4",
     feet="Kas. Sune-Ate +2",
-    neck={ name="Sam. Nodowa +1", augments={'Path: A',}},
+    neck={ name="Sam. nodowa +2", augments={'Path: A',}},
     waist="Sailfi Belt +1",
-    left_ear="Lugra earring +1",
+    left_ear="Moonshade Earring",
+    right_ear="Thrud Earring",
+    left_ring="Niqmaddu Ring",
+    right_ring="Cornelia's ring",
+    back={ name="Smertrios's Mantle", augments={'STR+20','Accuracy+20 Attack+20','STR+10','Weapon skill damage +10%','Phys. dmg. taken-10%',}},}
+
+	sets.ws.hybrid = {
+	ammo="Knobkierrie",
+    head="Nyame helm",
+    body="Nyame mail",
+    hands="Nyame gauntlets",
+    legs="Nyame flanchard",
+    feet="Nyame sollerets",
+    neck="Fotia gorget",
+    waist="Fotia belt",
+    left_ear="Moonshade Earring",
     right_ear="Thrud Earring",
     left_ring="Niqmaddu Ring",
     right_ring="Cornelia's ring",
     back={ name="Smertrios's Mantle", augments={'STR+20','Accuracy+20 Attack+20','STR+10','Weapon skill damage +10%','Phys. dmg. taken-10%',}},} 
 
-	-- WS specific sets! Replace the x with the WS name!
-	-- Like this--->> sets.ws['Savage Blade'] = {}
-	
-	sets.ws['Tachi: Ageha'] = {
-	ammo="Knobkierrie",
+	sets.ws.macc = {
+    ammo="Knobkierrie",
     head="Wakido Kabuto +3",
     body="Wakido Domaru +3",
     hands="Wakido Kote +4",
@@ -282,8 +301,83 @@ function get_sets()
     back="Null shawl"}
 
 
+	--WS sets
 	
-	sets.ws[''] = {} 
+	sets.ws['Tachi: Fudo'] = sets.ws.phy
+	sets.ws['Tachi: Mumei'] = sets.ws.phy
+	sets.ws['Tachi: Kasha'] = sets.ws.phy
+	
+	sets.ws['Tachi: Ageha'] = sets.ws.macc
+
+	sets.ws['Tachi: Kagero'] = sets.ws.hybrid
+	sets.ws['Tachi: Koki'] = sets.ws.hybrid
+	sets.ws['Tachi: Jinpu'] = sets.ws.hybrid
+	
+
+	-- WS specific sets! Replace the x with the WS name!
+	-- Like this--->> sets.ws['Savage Blade'] = {}
+	
+	sets.ws['Tachi: Shoha'] = {
+	ammo="Knobkierrie",
+    head="Mpaca's cap",
+    body="Nyame mail",
+    hands="Kasuga Kote +3",
+    legs="Nyame flanchard",
+    feet="Nyame sollerets",
+    neck={ name="Sam. nodowa +2", augments={'Path: A',}},
+    waist="Sailfi Belt +1",
+    left_ear="Moonshade Earring",
+    right_ear="Thrud Earring",
+    left_ring="Niqmaddu Ring",
+    right_ring="Cornelia's ring",
+    back={ name="Smertrios's Mantle", augments={'STR+20','Accuracy+20 Attack+20','STR+10','Weapon skill damage +10%','Phys. dmg. taken-10%',}},}
+	
+	sets.ws['Impluse drive'] = {
+	ammo="Knobkierrie",
+    head="Mpaca's cap",
+    body="Nyame mail",
+    hands="Kasuga Kote +3",
+    legs="Nyame flanchard",
+    feet="Nyame sollerets",
+    neck={ name="Sam. nodowa +2", augments={'Path: A',}},
+    waist="Sailfi Belt +1",
+    left_ear="Moonshade Earring",
+    right_ear="Thrud Earring",
+    left_ring="Niqmaddu Ring",
+    right_ring="Cornelia's ring",
+    back={ name="Smertrios's Mantle", augments={'STR+20','Accuracy+20 Attack+20','STR+10','Weapon skill damage +10%','Phys. dmg. taken-10%',}},}
+	
+	sets.ws['Sonic thrust'] = {
+	ammo="Knobkierrie",
+    head="Mpaca's cap",
+    body="Nyame mail",
+    hands="Kasuga Kote +3",
+    legs="Nyame flanchard",
+    feet="Nyame sollerets",
+    neck={ name="Sam. nodowa +2", augments={'Path: A',}},
+    waist="Sailfi Belt +1",
+    left_ear="Moonshade Earring",
+    right_ear="Thrud Earring",
+    left_ring="Niqmaddu Ring",
+    right_ring="Cornelia's ring",
+    back={ name="Smertrios's Mantle", augments={'STR+20','Accuracy+20 Attack+20','STR+10','Weapon skill damage +10%','Phys. dmg. taken-10%',}},}
+	
+	sets.ws['Stardiver'] = {
+	ammo="Coiste bodhar",
+    head="Mpaca's cap",
+    body="Mpaca's doublet",
+    hands="Mpaca's gloves",
+    legs="Mpaca's hose",
+    feet="Nyame sollerets",
+    neck="Fotia gorget",
+    waist="Fotia gorget",
+    left_ear="Moonshade Earring",
+    right_ear="Thrud Earring",
+    left_ring="Niqmaddu Ring",
+    right_ring="Cornelia's ring",
+    back={ name="Smertrios's Mantle", augments={'STR+20','Accuracy+20 Attack+20','STR+10','Weapon skill damage +10%','Phys. dmg. taken-10%',}},}
+	
+ 
 
 ------------------- JOB ABILITY SETS -------------------
 
@@ -427,16 +521,20 @@ function precast(spell)
 		equip(sets.fc[spell.skill]) --Yes! Use that school-specific FC set!
 	end
 	
+	
+	
 -- Weapon Skill
-    if spell.type == 'WeaponSkill' and player.tp >= 1000 and player.tp <= 2999 then 
-        equip(sets.ws.standard) 
+    if spell.type == 'WeaponSkill' and player.tp >= 1000 then
+        equip(sets.ws.standard)
     end
-    if sets.ws[spell.english] and player.tp >= 1000 and player.tp <= 2999 then 
-        equip(sets.ws[spell.english]) 
+    if spell.type == 'WeaponSkill' and sets.ws[spell.english] and player.tp >= 1000 then
+        equip(sets.ws[spell.english])
     end
-    if spell.type == 'WeaponSkill' and player.tp >= 3000 then 
+    if spell.type == 'WeaponSkill' and player.tp >= 3000 then
         equip(sets.ws.maxtp)
     end
+	
+
 	
 -- Job Ability
 	if sets.ja[spell.type] then --Do we have a set for this 'type' of ability?
