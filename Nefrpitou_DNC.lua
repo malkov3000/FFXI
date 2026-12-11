@@ -17,7 +17,7 @@ end
 
 ------------------------------------MACRO BOOK-----------------------------------------
 send_command('input /macro book 4') -- Update # to desired starting macro book!
-send_command('wait 4; input /macro set 2') -- Update # to desired starting macro set!
+send_command('wait 4; input /macro set 1') -- Update # to desired starting macro set!
 
 -------------------------------------NO HELP ON----------------------------------------
 send_command('input /blockhelp on') -- Prevents calling for help!
@@ -78,7 +78,7 @@ function get_sets()
 	-- New modes can be added here!
 	-- Make sure to also create a WEP set for it below!
 	-- You can remove sets from this list too!
-	WEP_Set_Names = {"TwashTP","TwashAcc","Tauret","Karambit",}
+	WEP_Set_Names = {"TwashTP","TwashAcc","Tauret","Karambit", "Mpu",}
 	
 	-- Weapon sets go below! Here are samples!
 	
@@ -86,7 +86,7 @@ function get_sets()
 	--Twash with 1000TP bonus
 	sets.wep.TwashTP = {
 	main="Twashtar",
-    sub="Fusetto +2",}
+    sub="Centovente",}
 	WSLIST.TwashTP = {"Aeolian Edge","Evisceration","Pyrrhic Kleos","Rudra's Storm"}
 	
 	--Twash with ACC dagger
@@ -106,6 +106,12 @@ function get_sets()
 	main="Karambit",
 	sub = empty,}
 	WSLIST.Karambit = {"Spinning Attack","Shoulder Tackle","Backhand Blow","Asuran Fists"}
+	
+		--Wakeup
+	sets.wep.Mpu = {
+	main="Mpu Gandring",
+    sub="Centovente",}
+	WSLIST.Mpu = {"Aeolian Edge","Evisceration","Pyrrhic Kleos","Rudra's Storm"}
 
 
 	
@@ -125,39 +131,40 @@ function get_sets()
 	
 	-- TP sets go below! Here are samples!
 	
-	--Damage Taken Reduction
-	sets.tp.DT = {
-	ammo="Aurgelmir orb",
-    head="Malignance chapeau",
-    body="Malignance tabard",
-    hands="Malignance gloves",
-    legs="Malignance tights",
-    feet="Malignance boots",
-    neck="Etoile gorget +1", 
-    waist="Sailfi Belt +1",
-    left_ear="Alabaster earring",
-    right_ear="Sherida Earring",
-    left_ring="Rajas Ring",
-    right_ring="Chirich Ring +1",
-    back={ name="Senuna's Mantle", augments={'DEX+20','Accuracy+20 Attack+20','DEX+10','"Dbl.Atk."+10',}},}
-
+	
 	--Multi-Hit, Store TP, Attack Speed
 	sets.tp.TP = {
-	ammo="Aurgelmir orb",
-    head="Malignance chapeau",
-    body="Malignance tabard",
-    hands="Malignance gloves",
-    legs="Gleti's breeches",
-    feet="Malignance boots",
+    ammo="Coiste bodhar",
+    head="Malignance Chapeau",
+    body="Malignance Tabard",
+    hands="Malignance Gloves",
+    legs="Maculele Tights +2",
+    feet="Maculele toe shoes +2",
     neck="Etoile gorget +1", 
-    waist="Sailfi Belt +1",
-    left_ear="Dedition Earring",
+    waist="Kentarch belt +1",
+    left_ear="Brutal earring",
     right_ear="Sherida Earring",
-    left_ring="Ilabrat ring",
-    right_ring="Chirich Ring +1",
-    back={ name="Senuna's Mantle", augments={'DEX+20','Accuracy+20 Attack+20','DEX+10','"Dbl.Atk."+10',}},}
+    left_ring="Chirich Ring +1",
+    right_ring="Ilabrat Ring",
+    back="Null Shawl",}
 	
-	
+	--Damage Taken Reduction
+	sets.tp.DT = {
+    ammo="Staunch Tathlum",
+    head="Nyame Helm",
+    body="Malignance Tabard",
+    hands="Macu. Bangles +2",
+    legs="Nyame Flanchard",
+    feet="Macu. Toe Sh. +2",
+    neck="Null Loop",
+    waist="Null Belt",
+    left_ear="Odr Earring",
+    right_ear="Sherida Earring",
+    left_ring="Chirich Ring +1",
+    right_ring="Ilabrat Ring",
+    back="Null Shawl",}
+
+	--Max DT and MEVA
 	sets.tp.MaxDT = {
 	ammo="Staunch tathlum",
     head="Nyame helm",
@@ -199,79 +206,79 @@ function get_sets()
 
 	-- WS set here
 	sets.ws.standard = {
-	ammo="Aurgelmir Orb",
-    head="Maculele tiara +2",
-    body="Mummu Jacket +2",
+    ammo="Oshasha's Treatise",
+    head="Maculele Tiara +2",
+    body="Horos casaque +3",
     hands="Maxixi Bangles +3",
-    legs="Mummu Kecks +2",
-    feet="Maculele toe shoes +1",
+    legs="Nyame Flanchard",
+    feet="Macu. Toe Sh. +2",
     neck="Etoile gorget +1",
     waist="Sailfi Belt +1",
-    left_ear="Moonshade earring",
-    right_ear="Maculele earring",
-    left_ring="Ilabrat Ring",
-    right_ring="Cornelia's Ring",
-    back={ name="Senuna's Mantle", augments={'DEX+20','Accuracy+20 Attack+20','DEX+10','Crit.hit rate+10',}},}   
+    left_ear="Moonshade Earring",
+    right_ear="Maculele Earring",
+    left_ring="Cornelia's Ring",
+    right_ring="Ilabrat Ring",
+    back={ name="Senuna's Mantle", augments={'DEX+20','Accuracy+20 Attack+20','DEX+9','Weapon skill damage +10%',}},} 
 	
 	sets.ws['Evisceration'] = {
-	ammo="Charis feather",
-    head="Blistering sallet +1",
-    body="Gleti's Cuirass",
-    hands="Gleti's Gauntlets",
-    legs="Gleti's breeches",
-    feet="Gleti's boots",
-    neck="Light gorget",
-    waist="Light belt",
-    left_ear="Moonshade Earring",
-    right_ear="Odr earring",
-    left_ring="Ilabrat ring",
-    right_ring="Cornelia's Ring",
+    ammo="Coiste bodhar",
+    head="Blistering Sallet +1",
+    body="Meg. Cuirie +2",
+    hands="Mummu Wrists +2",
+    legs="Gleti's Breeches",
+    feet="Gleti's Boots",
+    neck="Fotia Gorget",
+    waist="Fotia Belt",
+    left_ear="Sherida Earring",
+    right_ear="Odr Earring",
+    left_ring="Cornelia's Ring",
+    right_ring="Ilabrat Ring",
     back={ name="Senuna's Mantle", augments={'DEX+20','Accuracy+20 Attack+20','DEX+10','Crit.hit rate+10',}},}
 
 	sets.ws["Rudra's Storm"] = {
-	ammo="Coiste bodhar",
-    head="Maculele tiara +2",
+    ammo="Oshasha's Treatise",
+    head="Maculele Tiara +2",
+    body="Horos casaque +3",
+    hands="Maxixi Bangles +3",
+    legs="Horos tights +3",
+    feet="Macu. Toe Sh. +2",
+    neck="Etoile gorget +1",
+    waist="Kentarch belt +1",
+    left_ear="Moonshade Earring",
+    right_ear="Odr Earring",
+    left_ring="Cornelia's Ring",
+    right_ring="Ilabrat Ring",
+    back={ name="Senuna's Mantle", augments={'DEX+20','Accuracy+20 Attack+20','DEX+9','Weapon skill damage +10%',}},}
+
+	sets.ws["Pyrrhic Kleos"] = {
+    ammo="Aurgelmir Orb",
+    head="Blistering Sallet +1",
     body="Gleti's Cuirass",
     hands="Maxixi Bangles +3",
-    legs="Maculele tights +2",
-    feet="Nyame sollerets",
-    neck="Etoile gorget +1",
-    waist="Sailfi Belt +1",
-    left_ear="Moonshade earring",
-    right_ear="Maculele earring",
-    left_ring="Ilabrat ring",
-    right_ring="Cornelia's Ring",
-    back={ name="Senuna's Mantle", augments={'DEX+20','Accuracy+20 Attack+20','DEX+10','Crit.hit rate+10',}},} 
-	
-	sets.ws["Pyrrhic Kleos"] = {
-	ammo="Coiste bodhar",
-    head="Gleti's mask",
-    body="Gleti's Cuirass",
-    hands="Gleti's Gauntlets",
-    legs="Gleti's breeches",
-    feet="Gleti's boots",
-    neck="Light gorget",
-    waist="Light belt",
-    left_ear="Moonshade Earring",
-    right_ear="Odr earring",
-    left_ring="Ilabrat ring",
-    right_ring="Cornelia's Ring",
-    back={ name="Senuna's Mantle", augments={'DEX+20','Accuracy+20 Attack+20','DEX+10','Crit.hit rate+10',}},}
+    legs="Maculele Tights +2",
+    feet="Gleti's Boots",
+    neck="Fotia Gorget",
+    waist="Fotia Belt",
+    left_ear="Sherida Earring",
+    right_ear="Odr Earring",
+    left_ring="Cornelia's Ring",
+    right_ring="Ilabrat Ring",
+    back={ name="Senuna's Mantle", augments={'DEX+20','Accuracy+20 Attack+20','DEX+10','"Dbl.Atk."+10','Phys. dmg. taken-10%',}},}
 
 	sets.ws["Aeolian Edge"] = {
-	ammo="Oshasha's treatise",  
-	head="Nyame helm",
-    body="Nyame mail",
-    hands="Nyame gauntlets",
-    legs="Nyame flanchard",
-    feet="Nyame sollerets",
-    neck="Etoile gorget +1",
-    waist="Sailfi belt +1",
-    left_ear="Alabaster Earring",
-    right_ear="Moonshade earring",
-    left_ring="Cornelia's ring",
-    right_ring="Ilabrat ring",			
-    back={ name="Senuna's Mantle", augments={'DEX+20','Accuracy+20 Attack+20','DEX+10','Crit.hit rate+10',}},}	
+    ammo="Oshasha's Treatise",
+    head="Nyame Helm",
+    body="Nyame Mail",
+    hands="Nyame Gauntlets",
+    legs="Nyame Flanchard",
+    feet="Nyame Sollerets",
+    neck="Sibyl Scarf",
+    waist="Kentarch belt +1",
+    left_ear="Moonshade Earring",
+    right_ear="Hecate's Earring",
+    left_ring="Cornelia's Ring",
+    right_ring="Ilabrat Ring",
+    back={ name="Senuna's Mantle", augments={'DEX+20','Accuracy+20 Attack+20','DEX+9','Weapon skill damage +10%',}},} 	
 
 
 
@@ -291,7 +298,7 @@ function get_sets()
     back={ name="Senuna's Mantle", augments={'DEX+20','Accuracy+20 Attack+20','DEX+10','"Dbl.Atk."+10',}},}
 	
 	sets.ja['Jig'] = {
-    legs="Horos tights +1",
+    legs="Horos tights +3",
     feet="Maxixi toe shoes +3",}
 	
 	sets.ja['Step'] = {
@@ -300,10 +307,10 @@ function get_sets()
     feet="Maxixi toe shoes +3",}
 	
 	sets.ja['No Foot Rise'] = {
-    body="Horos Casaque +1"}
+    body="Horos casaque +3"}
 	
 	sets.ja['Violent Flourish'] = {
-    body="Horos Casaque +1"}
+    body="Horos casaque +3"}
 	
 	sets.ja['Reverse Flourish'] = {
     hands="Maculele bangles +2",
