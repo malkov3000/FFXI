@@ -5,11 +5,7 @@
 ------------------------------------------------------------------
 
 
-----------------
----- Load ------
-----------------
-
-------------------------------------LOCKSTYLE------------------------------------------
+--------------------------LOCKSTYLE-------------------------------
 local lockstyle = 2 
 send_command('wait 4; input /lockstyleset ' .. lockstyle)
 
@@ -17,11 +13,11 @@ function sub_job_change(new, old)
     send_command('wait 2; input /lockstyleset ' .. lockstyle)
 end
 
-------------------------------------MACRO BOOK-----------------------------------------
+-------------------------MACRO BOOK-------------------------------
 send_command('input /macro book 2') 
 send_command('wait 4; input /macro set 1') 
 
--------------------------------------NO HELP ON----------------------------------------
+-------------------------NO HELP ON-------------------------------
 send_command('input /blockhelp on') 
 
 
@@ -37,7 +33,7 @@ function get_sets()
 	sets.idle = {} 
 
 	--
-	--> Use "/console gs c cycleidle" to cycle modes!
+	--> Use "/console gs c cycleidle" to cycle!
 	--
 
 	IDLE_Set_Names = {"DT","MDT"}
@@ -84,7 +80,7 @@ function get_sets()
 	sets.wep = {} 
 
 	--
-	--> Use "/console gs c cyclewep" to cycle modes!
+	--> Use "/console gs c cyclewep" to cycle!
 	--
 
 	WEP_Set_Names = {"PDT","MEVA","MDT","WSD","STUN"}
@@ -111,7 +107,7 @@ function get_sets()
 
 	sets.wep.STUN = {
     main="Shining One",
-    sub="Potent grip",
+    sub="Immolation Grip",
 }	
 
 	
@@ -121,7 +117,7 @@ function get_sets()
 	sets.tp = {} 
 
 	--
-	--> Use "/console gs c cycletp" to cycle modes!
+	--> Use "/console gs c cycletp" to cycle!
 	--
 
 	TP_Set_Names = {"DT","HYBRID","TP"}
@@ -210,8 +206,8 @@ function get_sets()
     hands="Sakpata's Gauntlets",
     legs="Sakpata's Cuisses",
     feet="Sakpata's Leggings",
-    neck="Light Gorget",
-    waist="Light Belt",
+    neck="Fotia gorget",
+    waist="Fotia belt",
     left_ear="Mache Earring +1",
     right_ear="Alabaster Earring",
     left_ring="Cornelia's Ring",
@@ -332,9 +328,7 @@ end
 -------------------
 --   AREA List   --
 -------------------
-
 areas = {}
-
 areas.towns = S{
     "Ru'Lude Gardens",
     "Upper Jeuno",
